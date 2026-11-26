@@ -31,9 +31,6 @@
 @utility btn-outline {
   @apply btn border border-zinc-300/80 bg-white/60 text-zinc-800 backdrop-blur hover:border-zinc-400 hover:bg-white dark:border-white/15 dark:bg-white/5 dark:text-zinc-100 dark:hover:border-white/25 dark:hover:bg-white/10;
 }
-@utility btn-block {
-  @apply w-full;
-}
 @utility icon-btn {
   @apply inline-grid h-9 w-9 place-items-center rounded-lg border border-zinc-200 text-zinc-600 transition-colors hover:bg-zinc-900/5 hover:text-zinc-900 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white;
 }
@@ -224,17 +221,11 @@
   }
 
   /* ---------- Page containers / headings ---------- */
-  .page-main {
-    @apply mx-auto max-w-4xl px-4 py-14 sm:py-20;
-  }
   .page-title {
     @apply mb-4 text-center text-4xl font-semibold tracking-tight sm:text-5xl;
   }
   .section-heading {
     @apply mb-6 text-xl font-semibold tracking-tight sm:text-2xl;
-  }
-  .section-title {
-    @apply mt-10 text-center text-2xl font-semibold tracking-tight sm:text-3xl;
   }
   .title-accent {
     @apply mx-auto mt-3 mb-10 h-1 w-16 rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-400;
@@ -256,14 +247,8 @@
   .card > *:last-child {
     @apply mb-0;
   }
-  .card-full {
-    @apply h-full;
-  }
   .card-title-md {
     @apply mb-3 text-lg font-semibold;
-  }
-  .card-title-xl {
-    @apply mb-3 text-xl font-semibold;
   }
   .icon-tile {
     @apply mb-4 grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-indigo-500/15 to-violet-500/15 text-indigo-600 ring-1 ring-indigo-500/20 dark:text-indigo-300;
@@ -530,72 +515,81 @@
   }
 
   /* ---------- About ---------- */
-  .about-section {
-    @apply mt-6;
-  }
-  .about-grid {
-    @apply grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8;
-  }
-  .about-grid-start {
-    @apply items-start;
-  }
-  .about-card-center {
-    @apply flex flex-col items-center gap-6 p-6 md:p-8;
-  }
   /* Portrait frame: the photo is a tight 2:3 close-up, so a circle always
      clipped ears/chin. 3:4 matches the face, anchored slightly above center. */
-  .avatar-ring {
-    @apply aspect-[3/4] w-36 rotate-[-2deg] rounded-[1.75rem] bg-gradient-to-br from-indigo-500 via-violet-500 to-sky-400 p-[3px] shadow-xl shadow-indigo-500/20 transition-transform duration-300 hover:rotate-0;
+  .about-portrait {
+    @apply aspect-[3/4] w-48 -rotate-2 rounded-[2rem] bg-gradient-to-br from-indigo-500 via-violet-500 to-sky-400 p-[3px] transition-transform duration-500 hover:scale-[1.02] hover:rotate-0 sm:w-56;
+    box-shadow: 0 24px 80px -16px rgb(99 102 241 / 0.55);
   }
-  .avatar-img {
-    @apply h-full w-full rounded-[calc(1.75rem-3px)] object-cover object-[50%_30%];
+  .about-portrait-img {
+    @apply h-full w-full rounded-[calc(2rem-3px)] object-cover object-[50%_30%];
   }
-  .about-cta {
-    @apply inline-flex flex-col items-center gap-3;
+  .about-fact {
+    @apply flex items-center gap-2.5 text-sm text-zinc-700 dark:text-zinc-300;
   }
-  .cta-row {
-    @apply flex w-max gap-2;
+
+  /* Journey: vertical on mobile, horizontal stepper on desktop */
+  .journey {
+    @apply relative grid gap-8 lg:grid-cols-5 lg:gap-6;
   }
-  .emoji-list {
-    @apply space-y-5;
+  .journey::before {
+    content: "";
+    @apply absolute top-3 bottom-3 left-[1.6rem] w-px bg-gradient-to-b from-indigo-500/60 via-violet-500/40 to-sky-400/60
+           lg:top-[0.95rem] lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto lg:bg-gradient-to-r;
   }
-  .emoji-list li {
-    @apply flex items-start gap-3;
+  .journey-step {
+    @apply relative pl-16 lg:pl-0;
   }
-  .emoji-list li > span {
-    @apply grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-zinc-100 text-base dark:bg-white/5;
+  .journey-year {
+    @apply absolute top-0 left-0 z-10 inline-flex min-w-[3.2rem] justify-center rounded-full border px-3 py-1 font-mono text-xs font-semibold ring-4 lg:static
+           border-zinc-200 bg-white text-indigo-600 ring-zinc-50
+           dark:border-white/10 dark:bg-zinc-900 dark:text-indigo-300 dark:ring-[#07080c];
   }
-  .emoji-list li > p {
-    @apply leading-relaxed text-zinc-600 dark:text-zinc-400;
+  .journey-step--now .journey-year {
+    @apply border-transparent bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-400 text-white shadow-lg shadow-indigo-500/40 dark:text-white;
   }
-  .resume-menu {
-    @apply menu-panel absolute left-0 mt-2 w-44;
+
+  .interest {
+    @apply flex items-center gap-3 rounded-2xl border p-3.5 backdrop-blur-xl transition-all duration-300
+           border-zinc-200/80 bg-white/70 hover:-translate-y-0.5 hover:border-indigo-300/70
+           dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-indigo-400/30;
   }
-  .resume-item {
-    @apply menu-item;
+  .interest-icon {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-300;
   }
 
   /* ---------- Progress list ---------- */
   .progress-list {
-    @apply space-y-3;
+    @apply relative space-y-4;
+  }
+  .progress-list::before {
+    content: "";
+    @apply absolute top-2 bottom-2 left-[0.6875rem] w-px bg-zinc-200 dark:bg-white/10;
   }
   .progress-item {
-    @apply flex items-start gap-3;
+    @apply relative flex items-start gap-3;
   }
-  .progress-dot {
-    @apply mt-1.5 h-3 w-3 shrink-0 rounded-full bg-zinc-300 dark:bg-white/15;
+  .progress-marker {
+    @apply relative z-10 grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full border-2
+           border-zinc-300 bg-white dark:border-white/15 dark:bg-zinc-900;
   }
-  .progress-dot--active {
-    @apply relative bg-emerald-500;
+  .progress-item--done .progress-marker {
+    @apply border-transparent bg-indigo-500 text-white;
   }
-  .progress-dot--active::after {
+  .progress-item--current .progress-marker {
+    @apply border-emerald-500 bg-emerald-50 dark:bg-emerald-950;
+  }
+  .progress-item--current .progress-marker::after {
     content: "";
-    @apply absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-75;
+    @apply absolute inset-0 animate-ping rounded-full bg-emerald-400/40;
   }
   .progress-label {
-    @apply text-zinc-600 dark:text-zinc-400;
+    @apply pt-0.5 text-sm text-zinc-500;
   }
-  .progress-label--active {
+  .progress-item--done .progress-label {
+    @apply text-zinc-700 dark:text-zinc-300;
+  }
+  .progress-item--current .progress-label {
     @apply font-semibold text-zinc-900 dark:text-white;
   }
   .progress-badge {
@@ -807,7 +801,8 @@
   .fade-up,
   .cert-dialog[open],
   .tl-node--live::after,
-  .contact-success-icon {
+  .contact-success-icon,
+  .progress-item--current .progress-marker::after {
     animation: none;
   }
 }
