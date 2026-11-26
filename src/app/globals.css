@@ -222,9 +222,6 @@
            border-zinc-200 bg-white/70 text-zinc-700 hover:border-indigo-300 hover:text-zinc-900
            dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:border-indigo-400/40 dark:hover:text-white;
   }
-  .icon {
-    @apply h-4 w-4;
-  }
 
   /* ---------- Page containers / headings ---------- */
   .page-main {
@@ -433,10 +430,10 @@
            border-zinc-200 bg-white text-indigo-600 ring-zinc-50 group-hover:scale-110
            dark:border-white/10 dark:bg-zinc-900 dark:text-indigo-300 dark:ring-[#07080c];
   }
-  .tl-node--current {
+  .tl-node--highlight {
     @apply border-transparent bg-gradient-to-br from-indigo-500 via-violet-500 to-sky-400 text-white shadow-lg shadow-indigo-500/40 dark:text-white;
   }
-  .tl-node--current::after {
+  .tl-node--live::after {
     content: "";
     @apply absolute -inset-1 -z-10 animate-ping rounded-2xl bg-indigo-500/30;
     animation-duration: 2.4s;
@@ -487,49 +484,36 @@
   }
 
   /* ---------- Contact ---------- */
-  .contact-page {
-    @apply flex justify-center px-4 py-14 md:py-20;
+  .contact-method {
+    @apply flex items-center gap-2;
   }
-  .contact-container {
-    @apply w-full max-w-4xl rounded-3xl border p-6 backdrop-blur-xl md:p-8
-           border-zinc-200/80 bg-white/70 shadow-sm shadow-zinc-900/[0.03]
-           dark:border-white/[0.08] dark:bg-white/[0.03];
+  .contact-method-link {
+    @apply -mx-2 flex min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-zinc-900/5 dark:hover:bg-white/5;
   }
-  .contact-sidebar {
-    @apply rounded-2xl border p-6 text-sm
-           border-zinc-200/80 bg-zinc-50/80 text-zinc-700
-           dark:border-white/[0.06] dark:bg-white/[0.03] dark:text-zinc-300;
+  .contact-method-icon {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 text-white shadow-md shadow-indigo-500/25 transition-transform duration-300 group-hover:scale-105;
   }
-  .contact-icons {
-    @apply flex flex-col gap-3;
+  .contact-method-value {
+    @apply block truncate text-sm font-medium text-zinc-900 dark:text-white;
   }
-  .hex-icon {
-    @apply -mx-2 flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-zinc-900/5 dark:hover:bg-white/5;
+  .contact-copy {
+    @apply icon-btn shrink-0;
   }
-  .hex {
-    @apply grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 shadow-sm shadow-indigo-500/30;
+  .contact-success {
+    @apply flex min-h-[28rem] flex-col items-center justify-center text-center;
   }
-  .hex .icon {
-    @apply h-4 w-4 text-white;
+  .contact-success-icon {
+    @apply grid h-16 w-16 place-items-center rounded-full bg-emerald-500/10 text-emerald-500 ring-8 ring-emerald-500/5;
+    animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
-  .hex-label {
-    @apply text-sm text-zinc-700 dark:text-zinc-300;
-    overflow-wrap: anywhere;
-  }
-  .contact-title {
-    @apply mb-2 text-3xl font-semibold tracking-tight sm:text-4xl;
-  }
-  .contact-subtitle {
-    @apply mb-8 text-zinc-600 dark:text-zinc-400;
-  }
-  .contact-form {
-    @apply space-y-5;
+  .contact-error {
+    @apply flex gap-2.5 rounded-xl border p-3.5 text-sm border-red-500/25 bg-red-500/10 text-red-700 dark:text-red-300;
   }
   .form-group {
     @apply space-y-1.5;
   }
   .form-label {
-    @apply flex items-center gap-2 text-sm font-medium text-zinc-800 dark:text-zinc-200;
+    @apply flex items-center gap-1 text-sm font-medium text-zinc-800 dark:text-zinc-200;
   }
   .form-input,
   .form-textarea {
@@ -538,15 +522,6 @@
            focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/15
            dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-zinc-500
            dark:focus:border-indigo-400/60;
-  }
-  .form-button {
-    @apply btn-primary btn-lg;
-  }
-  .form-success {
-    @apply mt-2 text-sm text-emerald-600 dark:text-emerald-400;
-  }
-  .form-error {
-    @apply mt-2 text-sm text-red-600 dark:text-red-400;
   }
 
   /* ---------- About ---------- */
@@ -826,7 +801,8 @@
   .scroll-track,
   .fade-up,
   .cert-dialog[open],
-  .tl-node--current::after {
+  .tl-node--live::after,
+  .contact-success-icon {
     animation: none;
   }
 }
@@ -855,6 +831,17 @@
   from {
     opacity: 0;
     transform: translateX(var(--tl-from, 0));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
   }
   to {
     opacity: 1;

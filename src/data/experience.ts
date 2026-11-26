@@ -10,8 +10,10 @@ export interface Experience {
   location: string;
   start: string;
   end: string;
-  /** Optional employment-type badge, e.g. "Internship". */
-  type?: string;
+  /** Badge on the card: the kind of role. */
+  kind: string;
+  /** Software development role: highlighted in the timeline. */
+  developer?: boolean;
   summary: string;
   highlights: string[];
   tech: string[];
@@ -26,6 +28,8 @@ export const EXPERIENCE: Experience[] = [
     location: "Roskilde",
     start: "2025-11",
     end: "2026-03",
+    kind: "Consulting",
+    developer: true,
     summary:
       "Developed, maintained and operated customer solutions on .NET/C# and the Microsoft Power Platform, as consultant and primary point of contact for several clients.",
     highlights: [
@@ -53,7 +57,8 @@ export const EXPERIENCE: Experience[] = [
     location: "Køge",
     start: "2025-01",
     end: "2025-03",
-    type: "Internship",
+    kind: "Internship",
+    developer: true,
     summary:
       "Internship and final project on ChannelCRM, working in an agile team from requirements to working features.",
     highlights: [
@@ -72,6 +77,7 @@ export const EXPERIENCE: Experience[] = [
     location: "Skovlunde",
     start: "2022-02",
     end: "2024-02",
+    kind: "Production",
     summary:
       "Built and tested biometric hardware products, from installation to quality assurance and fault finding.",
     highlights: [
@@ -89,6 +95,7 @@ export const EXPERIENCE: Experience[] = [
     location: "Herlev",
     start: "2020-09",
     end: "2021-09",
+    kind: "IT Support",
     summary:
       "Kept daily IT running for colleagues and students, from user support to exam equipment.",
     highlights: [
@@ -106,6 +113,7 @@ export const EXPERIENCE: Experience[] = [
     location: "Glostrup",
     start: "2016-08",
     end: "2020-02",
+    kind: "Education",
     summary:
       "Developed children's digital and social skills through media education, and acted as IT responsible for the after-school programme.",
     highlights: [

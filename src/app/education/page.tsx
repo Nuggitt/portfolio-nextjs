@@ -19,6 +19,7 @@ const ITEMS: TimelineItem[] = EDUCATION.map((e) => {
     location: e.location,
     start: e.start,
     end: e.end,
+    highlight: current,
     current,
     badge: current ? "In progress" : "Completed",
     endSuffix: current ? " (expected)" : undefined,

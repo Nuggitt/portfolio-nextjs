@@ -12,7 +12,9 @@ export interface TimelineItem {
   /** ISO months ("YYYY-MM"). */
   start: string;
   end: string;
-  /** Highlights the entry: gradient node/frame, pulsing badge dot. */
+  /** Visual emphasis: gradient node, frame and years. */
+  highlight?: boolean;
+  /** Still ongoing: green badge with a pulsing dot and a pinging node. */
   current?: boolean;
   badge?: string;
   /** Appended to the end date, e.g. " (expected)". */
@@ -61,19 +63,23 @@ export default function TimelineCard({ item, index }: { item: TimelineItem; inde
     >
       {/* Rail node (centre column on desktop) */}
       <div className="tl-rail" aria-hidden>
-        <span className={`tl-node ${item.current ? "tl-node--current" : ""}`}>{item.monogram}</span>
+        <span
+          className={`tl-node ${item.highlight ? "tl-node--highlight" : ""} ${item.current ? "tl-node--live" : ""}`}
+        >
+          {item.monogram}
+        </span>
       </div>
 
       {/* Opposite side on desktop: the years, big */}
       <div className="tl-aside" aria-hidden>
-        <p className={`tl-years ${item.current ? "text-gradient" : ""}`}>
+        <p className={`tl-years ${item.highlight ? "text-gradient" : ""}`}>
           {startYear === endYear ? startYear : `${startYear} – ${endYear}`}
         </p>
         <p className="tl-aside-sub">{item.asideNote ? `${item.asideNote} · ${span}` : span}</p>
       </div>
 
       <article
-        className={`tl-card-wrap ${item.current ? "gradient-border" : ""}`}
+        className={`tl-card-wrap ${item.highlight ? "gradient-border" : ""}`}
         aria-labelledby={headingId}
       >
         <div className="tl-card">
