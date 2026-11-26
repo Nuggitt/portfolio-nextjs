@@ -24,9 +24,10 @@ export default function HomePage() {
   const primaryBadges = [
     "C#",
     ".NET",
-    "ASP.NET",
-    "Entity Framework",
-    "SQL",
+    "ASP.NET Core",
+    "Blazor",
+    "Entity Framework Core",
+    "SQL Server",
     "React",
     "Next.js",
     "TypeScript",
@@ -66,13 +67,31 @@ export default function HomePage() {
         </h2>
 
         <div className="grid md:grid-cols-3 gap-6">
-          {/* Recent Graduate */}
+          {/* Lisberg Threads */}
           <div className="card h-full transition hover:shadow-md hover:-translate-y-0.5">
-            <h3 className="card-title-md">Starting Lisberg Threads Project</h3>
+            <h3 className="card-title-md">Lisberg Threads Is Live</h3>
             <p className="text-muted">
-              Building a full-stack clothing order management system using
-              Blazor, C#, and .NET for friends and family.
+              Full-stack webshop for handmade clothing built with Blazor
+              WebAssembly, ASP.NET Core, SQL Server and MobilePay.
             </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <a
+                href="https://lisbergthreads.dk/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-blue"
+              >
+                Live ↗
+              </a>
+              <a
+                href="https://github.com/Nuggitt/LisbergThreads-live"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-blue"
+              >
+                GitHub ↗
+              </a>
+            </div>
           </div>
 
           {/* Portfolio */}

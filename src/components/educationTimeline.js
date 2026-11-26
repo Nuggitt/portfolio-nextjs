@@ -3,6 +3,15 @@ import { useEffect, useRef, useState } from "react";
 
 const educations = [
   {
+    institution: "EK København (Erhvervsakademi København)",
+    degree: "Bachelor's Degree (Top-up) in Software Development",
+    start: "Aug 2026",
+    end: "Jan 2028 (expected)",
+    year: "Now",
+    description:
+      "Top-up bachelor in software development, building on the AP degree in Computer Science. Focus on software architecture, development of large systems, testing, security and modern development practices, concluding with an internship and a bachelor project.",
+  },
+  {
     institution: "Zealand Roskilde",
     degree: "AP Graduate in Computer Science",
     start: "Sep 2022",

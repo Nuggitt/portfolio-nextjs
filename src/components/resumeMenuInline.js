@@ -52,7 +52,7 @@ export default function ResumeMenuInline({ className = "" }) {
           onClick={(e) => e.stopPropagation()}
         >
           <a
-            href="https://jofibo.com/da/s/m3WVtromskGUVgjdtTbD0w"
+            href="/files/Philip-CV-2026-Dansk.pdf"
             target="_blank"
             rel="noopener noreferrer"
             role="menuitem"
@@ -62,7 +62,7 @@ export default function ResumeMenuInline({ className = "" }) {
             🇩🇰 Danish
           </a>
           <a
-            href="https://jofibo.com/da/s/pYWlKfDU1E2jJCNZUlGq6w"
+            href="/files/Philip-CV-2026-English.pdf"
             target="_blank"
             rel="noopener noreferrer"
             role="menuitem"

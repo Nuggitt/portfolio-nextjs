@@ -10,20 +10,27 @@ export default function AboutPage() {
     "C#",
     ".NET",
     "SQL",
+    "SQL Server",
     "JavaScript",
     "TypeScript",
     "Python",
     "Kotlin",
     "HTML",
     "CSS",
+    "Bash",
 
     // Frameworks & libraries
     "React",
     "Next.js",
     "Tailwind CSS",
-    "ASP.NET",
-    "Entity Framework",
-    "Blazor",
+    "ASP.NET Core",
+    "ASP.NET Core Identity",
+    "Entity Framework Core",
+    "Blazor WebAssembly",
+    "JWT",
+    "REST API",
+    "Swagger",
+    "MobilePay API",
     "Razor Pages",
     "Vue.js",
     "Jetpack Compose",
@@ -54,7 +61,7 @@ export default function AboutPage() {
     "Testing and gathering feedback",
     "Deploying and continuous improvement",
   ];
-  const currentStep = 2;
+  const currentStep = 4;
 
   const [resumeOpen, setResumeOpen] = useState(false);
   const resumeRef = useRef(null);
@@ -110,24 +117,26 @@ export default function AboutPage() {
 
                   {resumeOpen && (
                     <div id="resume-menu" role="menu" className="resume-menu">
-                      <Link
-                        href="https://jofibo.com/da/s/m3WVtromskGUVgjdtTbD0w"
+                      <a
+                        href="/files/Philip-CV-2026-Dansk.pdf"
                         target="_blank"
+                        rel="noopener noreferrer"
                         role="menuitem"
                         className="resume-item"
                         onClick={() => setResumeOpen(false)}
                       >
                         Danish
-                      </Link>
-                      <Link
-                        href="https://jofibo.com/da/s/pYWlKfDU1E2jJCNZUlGq6w"
+                      </a>
+                      <a
+                        href="/files/Philip-CV-2026-English.pdf"
                         target="_blank"
+                        rel="noopener noreferrer"
                         role="menuitem"
                         className="resume-item"
                         onClick={() => setResumeOpen(false)}
                       >
                         English
-                      </Link>
+                      </a>
                     </div>
                   )}
                 </div>
@@ -224,7 +233,7 @@ export default function AboutPage() {
         <div className="title-accent" />
 
         <div className="about-grid about-grid-start">
-          {/* Task Tracker App */}
+          {/* Lisberg Threads */}
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -234,14 +243,33 @@ export default function AboutPage() {
           >
             <h2 className="card-title-md">Lisberg Threads</h2>
             <p className="text-muted">
-              A clothing order management system built with <b>Blazor</b>,{" "}
-              <b>C#</b>, and <b>.NET</b>. The goal is create a website for
-              friends and family so they can order what is created by Ester and
-              an admin app that uploads her products and track orders.
+              A live webshop for Ester&apos;s handmade clothing built with{" "}
+              <b>Blazor WebAssembly</b>, <b>ASP.NET Core</b>, <b>C#</b> and{" "}
+              <b>SQL Server</b>. Customers can browse products, check out as
+              guests or with an account and pay with <b>MobilePay</b>, while
+              admins manage products, customers, orders and stock.
             </p>
-            <Link href="/projects" className="btn-blue mt-4 inline-block">
-              View all projects ↗
-            </Link>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <a
+                href="https://lisbergthreads.dk/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-blue"
+              >
+                Live ↗
+              </a>
+              <a
+                href="https://github.com/Nuggitt/LisbergThreads-live"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-blue"
+              >
+                GitHub ↗
+              </a>
+              <Link href="/projects" className="btn-blue">
+                View all projects ↗
+              </Link>
+            </div>
           </motion.div>
 
           {/* Dynamic progress */}

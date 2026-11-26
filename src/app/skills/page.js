@@ -33,6 +33,10 @@ import {
   SiTensorflow,
   SiFilezilla,
   SiGooglecloud,
+  SiBlazor,
+  SiJsonwebtokens,
+  SiSwagger,
+  SiGnubash,
 } from "react-icons/si";
 import { Database, Mail, FlaskConical, Hash, Cloud, Code2 } from "lucide-react";
 
@@ -68,23 +72,37 @@ export default function SkillsPage() {
     googlecloud: SiGooglecloud,
     githubactions: SiGithubactions,
     filezilla: SiFilezilla,
+    blazor: SiBlazor,
+    jwt: SiJsonwebtokens,
+    swagger: SiSwagger,
+    bash: SiGnubash,
   };
 
   function RenderIcon({ name }) {
     const Comp = ICONS[name];
     if (Comp) return <Comp className="i-lg" aria-hidden />;
 
-    if (name === "azure" || name === "azuredevops" || name === "railway")
+    if (
+      name === "azure" ||
+      name === "azuredevops" ||
+      name === "railway" ||
+      name === "hosting"
+    )
       return <Cloud className="i-sm" aria-hidden />;
-    if (name === "blazor" || name === "razor")
-      return <SiDotnet className="i-lg" aria-hidden />;
-    if (name === "jetpack" || name === "syncfusion" || name === "ssms")
+    if (name === "razor") return <SiDotnet className="i-lg" aria-hidden />;
+    if (
+      name === "jetpack" ||
+      name === "syncfusion" ||
+      name === "ssms" ||
+      name === "api"
+    )
       return <Code2 className="i-sm" aria-hidden />;
     if (name === "csharp") return <Hash className="i-sm" aria-hidden />;
     if (name === "sql" || name === "entityframework")
       return <Database className="i-sm" aria-hidden />;
     if (name === "vscode") return <Code2 className="i-sm" aria-hidden />;
-    if (name === "resend") return <Mail className="i-sm" aria-hidden />;
+    if (name === "resend" || name === "smtp")
+      return <Mail className="i-sm" aria-hidden />;
     if (name === "ci") return <FlaskConical className="i-sm" aria-hidden />;
 
     return <span aria-hidden>🔹</span>;
@@ -104,6 +122,7 @@ export default function SkillsPage() {
       { label: "Node.js", key: "node" },
       { label: "Python", key: "python" },
       { label: "Kotlin", key: "kotlin" },
+      { label: "Bash", key: "bash" },
     ],
   };
 
@@ -111,11 +130,16 @@ export default function SkillsPage() {
     { label: "React", key: "react" },
     { label: "Next.js", key: "next" },
     { label: "Tailwind CSS", key: "tailwind" },
-    { label: "ASP.NET", key: "dotnet" },
-    { label: "Entity Framework", key: "entityframework" },
+    { label: "ASP.NET Core", key: "dotnet" },
+    { label: "ASP.NET Core Identity", key: "dotnet" },
+    { label: "Entity Framework Core", key: "entityframework" },
     { label: "Prisma", key: "prisma" },
     { label: "Framer Motion", key: "framermotion" },
-    { label: "Blazor", key: "blazor" },
+    { label: "Blazor WebAssembly", key: "blazor" },
+    { label: "JWT Authentication", key: "jwt" },
+    { label: "REST API", key: "api" },
+    { label: "Swagger / OpenAPI", key: "swagger" },
+    { label: "MobilePay API", key: "api" },
     { label: "Razor Pages", key: "razor" },
     { label: "Vue.js", key: "vue" },
     { label: "Jetpack Compose", key: "jetpack" },
@@ -140,11 +164,14 @@ export default function SkillsPage() {
     { label: "Railway", key: "railway" },
     { label: "Figma", key: "figma" },
     { label: "Resend (Email)", key: "resend" },
+    { label: "SMTP (Email)", key: "smtp" },
     { label: "CI/CD (GitHub)", key: "ci" },
     { label: "Azure", key: "azure" },
     { label: "Azure DevOps", key: "azuredevops" },
     { label: "GitHub Actions", key: "githubactions" },
     { label: "SSMS", key: "ssms" },
+    { label: "SQL Server", key: "sql" },
+    { label: "Simply.com (Hosting)", key: "hosting" },
     { label: "FileZilla", key: "filezilla" },
   ];
 

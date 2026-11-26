@@ -509,7 +509,7 @@ footer p {
   @apply w-5 h-5 shrink-0;
 }
 .chip-label {
-  @apply font-medium text-sm leading-none whitespace-nowrap;
+  @apply min-w-0 font-medium text-sm leading-tight;
 }
 
 /* Certificates list */

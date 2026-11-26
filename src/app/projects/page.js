@@ -20,13 +20,22 @@ export default function ProjectsPage() {
       image: "/images/portfolio-white.png",
     },
     {
-      title:
-        "Lisberg  Threads - Clothing Order Management For Friends & Family",
+      title: "Lisberg Threads - Webshop for Handmade Clothing",
       description:
-        "A full-stack application for managing clothing orders for kids/adults for friends and family.",
-      tech: [".Blazor", "C#", ".NET", "SQL Server"],
-      github: "",
-      live: "",
+        "A live webshop for handmade products with product catalog, customer accounts, guest and customer checkout, role-based admin for products, customers and orders, stock control and MobilePay payments.",
+      tech: [
+        ".NET 10",
+        "C#",
+        "Blazor WebAssembly",
+        "ASP.NET Core",
+        "Entity Framework Core",
+        "SQL Server",
+        "ASP.NET Core Identity",
+        "JWT",
+        "MobilePay",
+      ],
+      github: "https://github.com/Nuggitt/LisbergThreads-live",
+      live: "https://lisbergthreads.dk/",
       image: "/images/clothimage.png",
     },
     {
@@ -136,6 +145,25 @@ export default function ProjectsPage() {
       github: "https://github.com/Nuggitt/portfolio-nextjs",
       live: "https://portfolio.nuggit.dk/",
       image: "/images/portfolio-white.png",
+    },
+    {
+      year: 2025,
+      quarter: "Q4",
+      title: "Lisberg Threads Webshop",
+      type: "Personal Project",
+      tech: [
+        ".NET 10",
+        "C#",
+        "Blazor WebAssembly",
+        "ASP.NET Core",
+        "Entity Framework Core",
+        "SQL Server",
+        "ASP.NET Core Identity",
+        "JWT",
+        "MobilePay",
+      ],
+      github: "https://github.com/Nuggitt/LisbergThreads-live",
+      live: "https://lisbergthreads.dk/",
     },
   ];
 
