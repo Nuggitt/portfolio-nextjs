@@ -36,16 +36,17 @@ export default function ProjectsPage() {
       ],
       github: "https://github.com/Nuggitt/LisbergThreads-live",
       live: "https://lisbergthreads.dk/",
-      image: "/images/clothimage.png",
+      image: "/images/lisbergthreads.webp",
     },
     {
-      title: "Shopping List APP - TO BE MADE",
+      title: "Lisberg Threads Admin App (.NET MAUI)",
+      status: "Planned",
       description:
-        "A simple shopping list application where users can add, edit, and delete items.",
-      tech: ["Kotlin", "Jetpack Compose", "MongoDB"],
+        "A cross-platform .NET MAUI companion app for Lisberg Threads: upload new products straight from the phone camera and follow orders from placed to shipped, on top of the existing ASP.NET Core API.",
+      tech: [".NET MAUI", "C#", "XAML", "MVVM", "ASP.NET Core API", "JWT"],
       github: "",
       live: "",
-      image: "/images/shoppinglist.png",
+      image: "/images/lisberg-maui.svg",
     },
   ];
 
@@ -188,7 +189,10 @@ export default function ProjectsPage() {
         <div className="title-accent-left" />
         <div className="project-grid">
           {currentProjects.map((project, index) => (
-            <div key={index} className="project-card">
+            <div key={index} className="project-card relative">
+              {project.status && (
+                <span className="project-status">{project.status}</span>
+              )}
               <img
                 src={project.image}
                 alt={project.title}
@@ -211,7 +215,7 @@ export default function ProjectsPage() {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-blue"
+                        className="btn-outline"
                       >
                         GitHub ↗
                       </a>
@@ -247,12 +251,12 @@ export default function ProjectsPage() {
             .map((proj, i) => (
               <article
                 key={i}
-                className="rounded-2xl border border-gray-200 dark:border-gray-800 p-4 bg-white/5 backdrop-blur-sm"
+                className="card !p-5"
               >
                 <header className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="text-base font-semibold">{proj.title}</h3>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-zinc-500">
                       {proj.year} · {proj.type}
                     </p>
                   </div>
@@ -278,7 +282,7 @@ export default function ProjectsPage() {
                           href={link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn-blue"
+                          className="btn-outline"
                           title={label}
                           aria-label={`Open ${label} on GitHub`}
                         >
@@ -291,7 +295,7 @@ export default function ProjectsPage() {
                       href={proj.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-blue"
+                      className="btn-outline"
                       title={proj.github.split("/").pop() || "GitHub"}
                       aria-label={`Open ${
                         proj.github.split("/").pop() || "repo"
@@ -335,7 +339,7 @@ export default function ProjectsPage() {
 
         {/* DESKTOP: table (vises kun ≥ md) */}
         <div className="hidden md:block">
-          <div className="overflow-x-visible">
+          <div className="table-shell">
             <table className="project-table md:table-fixed w-full">
               <thead>
                 <tr className="table-header">
@@ -354,7 +358,7 @@ export default function ProjectsPage() {
                   .map((proj, i) => (
                     <tr
                       key={i}
-                      className="table-row align-top border-b border-gray-200 dark:border-gray-700 last:border-b-0"
+                      className="table-row align-top border-b border-zinc-200/80 dark:border-white/[0.06] last:border-b-0"
                     >
                       <td className="align-top">{proj.year}</td>
                       <td className="font-medium align-top">{proj.title}</td>
@@ -379,7 +383,7 @@ export default function ProjectsPage() {
                                   href={link}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="btn-blue"
+                                  className="btn-outline"
                                   title={label}
                                   aria-label={`Open ${label} on GitHub`}
                                 >
@@ -392,7 +396,7 @@ export default function ProjectsPage() {
                               href={proj.github}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="btn-blue"
+                              className="btn-outline"
                               title={proj.github.split("/").pop() || "GitHub"}
                               aria-label={`Open ${
                                 proj.github.split("/").pop() || "repo"

@@ -47,7 +47,7 @@ export default function ResumeMenuInline({ className = "" }) {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 mt-2 w-44 rounded-lg shadow-lg border border-gray-700 bg-gray-800/95 backdrop-blur p-1 z-20"
+          className="menu-panel absolute left-1/2 mt-2 w-44 -translate-x-1/2"
           onMouseDown={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
         >
@@ -56,7 +56,7 @@ export default function ResumeMenuInline({ className = "" }) {
             target="_blank"
             rel="noopener noreferrer"
             role="menuitem"
-            className="block px-3 py-2 text-sm rounded-md text-white hover:bg-blue-600"
+            className="menu-item"
             onClick={() => setOpen(false)}
           >
             🇩🇰 Danish
@@ -66,7 +66,7 @@ export default function ResumeMenuInline({ className = "" }) {
             target="_blank"
             rel="noopener noreferrer"
             role="menuitem"
-            className="block px-3 py-2 text-sm rounded-md text-white hover:bg-blue-600"
+            className="menu-item"
             onClick={() => setOpen(false)}
           >
             🇬🇧 English

@@ -2,679 +2,862 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ===== Base ===== */
-html {
-  @apply bg-slate-100 text-gray-800 transition-colors;
-}
-html.dark {
-  @apply bg-gray-900 text-gray-200;
-}
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  @apply leading-relaxed;
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-/* ===== Footer (mobil først) ===== */
-footer {
-  @apply mt-16 border-t pt-8 pb-12 text-sm text-center text-gray-800 dark:text-gray-200 transition-colors;
+/* =================================================================== */
+/* Reusable utilities (composable via @apply)                          */
+/* =================================================================== */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
 }
-/* Kun link-rækken */
-footer .link-row {
-  @apply flex justify-center gap-6 mb-4;
+@utility btn-lg {
+  @apply px-5 py-3 text-base;
 }
-footer a {
-  @apply hover:underline hover:text-blue-600 dark:hover:text-blue-400 transition-colors;
+@utility btn-blue {
+  @apply btn bg-indigo-600 text-white shadow-sm shadow-indigo-600/25 hover:bg-indigo-500 hover:shadow-md hover:shadow-indigo-500/30;
 }
-footer p {
-  @apply text-xs;
+@utility btn-primary {
+  @apply btn bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 bg-[length:200%_100%] bg-left text-white shadow-md shadow-indigo-600/25 hover:bg-right hover:shadow-lg hover:shadow-violet-500/30;
 }
-
-/* ===== Reusable badges/buttons ===== */
-.tag {
-  @apply px-3 py-1 rounded text-sm font-medium transition-colors bg-slate-700 text-white dark:bg-gray-700 dark:text-white;
+@utility btn-gradient {
+  @apply btn-primary;
 }
-.cv-button {
-  @apply px-3 py-1 rounded border text-sm transition-colors border-gray-700 bg-white text-gray-800 hover:bg-gray-100;
-  @apply dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700;
+@utility btn-neutral {
+  @apply btn bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200;
 }
-.badge {
-  @apply inline-flex items-center gap-2 px-3 py-1 rounded text-sm font-medium truncate;
-  @apply bg-gray-100 text-gray-800 border border-gray-300;
-  @apply dark:bg-gray-700 dark:text-white dark:border-gray-600;
+@utility btn-outline {
+  @apply btn border border-zinc-300/80 bg-white/60 text-zinc-800 backdrop-blur hover:border-zinc-400 hover:bg-white dark:border-white/15 dark:bg-white/5 dark:text-zinc-100 dark:hover:border-white/25 dark:hover:bg-white/10;
 }
-.badge:hover {
-  @apply bg-gray-200 dark:bg-gray-600;
+@utility btn-block {
+  @apply w-full;
 }
-.chip {
-  @apply h-12 px-4 rounded-xl border bg-white text-gray-900 shadow-sm border-gray-300 hover:shadow-md hover:bg-gray-50 transition
-         dark:bg-gray-800/60 dark:text-white dark:border-gray-700 dark:shadow-none dark:hover:bg-gray-800;
+@utility icon-btn {
+  @apply inline-grid h-9 w-9 place-items-center rounded-lg border border-zinc-200 text-zinc-600 transition-colors hover:bg-zinc-900/5 hover:text-zinc-900 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white;
 }
-
-/* ===== Page containers / headings ===== */
-.page-main {
-  @apply max-w-4xl mx-auto px-4 py-12 sm:py-16;
+@utility menu-panel {
+  @apply z-50 overflow-hidden rounded-xl border border-zinc-200 bg-white/95 p-1 shadow-xl shadow-zinc-900/10 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/95 dark:shadow-black/40;
 }
-.page-title {
-  @apply text-4xl font-bold mb-6 text-center;
-}
-.section-heading {
-  @apply text-2xl font-semibold mb-6;
+@utility menu-item {
+  @apply flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-900/5 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white;
 }
 
-.title-accent {
-  @apply mx-auto mt-2 mb-6 h-1 w-24 rounded-full bg-gradient-to-r from-purple-500 to-blue-500;
-}
-.title-accent-left {
-  @apply mt-2 mb-6 h-1 w-20 rounded-full bg-gradient-to-r from-purple-500 to-blue-500;
-}
-
-/* ===== Cards ===== */
-.card {
-  @apply rounded-2xl border shadow bg-white/70 dark:bg-gray-800/40 border-gray-200 dark:border-white/10 backdrop-blur-sm p-6 md:p-8;
-}
-.card > *:last-child {
-  @apply mb-0;
-}
-
-/* ===== Projects ===== */
-.projects-page {
-  @apply max-w-5xl mx-auto px-4 py-12 sm:py-16;
-}
-.projects-title {
-  @apply text-4xl font-bold mb-10 text-center;
-}
-.project-grid {
-  /* før: grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 */
-  @apply grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3;
-}
-.project-card {
-  @apply rounded-xl shadow bg-white dark:bg-gray-800 dark:text-white overflow-hidden flex flex-col;
-}
-.project-image {
-  @apply w-full h-40 object-cover;
-} /* h-30 → h-40 */
-.project-content {
-  /* før: @apply p-4 flex-1; */
-  @apply p-4 flex flex-col flex-1; /* ⬅️ gør den til flex container + fyld højden */
-}
-.project-title {
-  @apply text-xl font-bold mb-2;
-}
-.project-description {
-  @apply text-gray-600 dark:text-gray-300 mb-4;
-}
-.project-tags {
-  @apply flex flex-wrap gap-2 mb-4;
-}
-.project-links {
-  @apply flex gap-4;
-}
-.project-link {
-  @apply text-blue-600 dark:text-blue-400 underline text-sm;
-}
-.earlier-projects {
-  @apply mt-16;
-}
-
-.project-table {
-  @apply w-full text-left border-collapse rounded-lg overflow-hidden shadow;
-}
-.project-table thead {
-  @apply bg-gray-200 dark:bg-gray-700;
-}
-.project-table th {
-  @apply px-4 py-3 text-sm font-semibold text-gray-800 dark:text-gray-200 align-top;
-}
-.project-table tbody tr {
-  @apply bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition;
-}
-.project-table td {
-  @apply px-4 py-3 text-sm text-gray-700 dark:text-gray-300 align-top;
-}
-
-/* ===== Timeline (shared) ===== */
-.timeline {
-  @apply relative border-l-2 border-gray-300 dark:border-gray-600 ml-4 pl-6 space-y-8;
-}
-.timeline-item {
-  @apply relative;
-}
-
-/* dot til venstre-varianten */
-.timeline-dot {
-  @apply w-6 h-6 rounded-full bg-blue-500 shadow-lg;
-}
-
-.timeline-content {
-  @apply bg-white dark:bg-gray-800 rounded-lg shadow p-4 transition-transform transition-shadow duration-300;
-}
-.timeline-content:hover {
-  @apply -translate-y-1 shadow-xl;
-}
-.timeline-content h3 {
-  @apply text-lg font-semibold;
-}
-.timeline-content p {
-  @apply text-sm text-gray-600 dark:text-gray-300;
-}
-
-.timeline-entry {
-  @apply relative pl-8;
-}
-.timeline-entry::before {
-  content: "";
-  @apply absolute -left-3 top-1.5 w-3 h-3 rounded-full bg-blue-500 ring-4 ring-white dark:ring-gray-900 shadow;
-}
-.timeline-date {
-  @apply absolute -left-24 top-0 text-xs text-gray-600 dark:text-gray-400;
-}
-
-/* ===== Centered timeline variant (mobil-tilpasset) ===== */
-.timeline-center {
-  @apply relative p-6 sm:p-10;
-  overflow-x: clip; /* skjul evt. offscreen årstal-layers */
-}
-
-.timeline-center-line {
-  @apply hidden sm:block pointer-events-none absolute top-0 bottom-0 left-1/2 -translate-x-1/2 border border-gray-400 dark:border-gray-600;
-}
-
-/* MOBIL (xs): én kolonne, stramt layout */
-.timeline-row {
-  position: relative;
-  display: grid;
-  align-items: start;
-  grid-template-columns: 1fr;
-  gap: 0; /* fjern ekstra luft mellem kolonner */
-  margin-bottom: 2rem; /* ~ mb-8 */
-}
-
-/* Skjul centerkolonnen helt på mobil */
-.timeline-center-col {
-  /* ... dine eksisterende regler ... */
-  position: relative; /* sikkerhed, hvis ikke allerede sat via class */
-  --dot: 16px; /* matcher .timeline-dot--center w-4 h-4 (16px) */
-  --gap: 8px; /* luft mellem dot og label */
-}
-
-/* Kolonner på mobil = samme kolonne */
-.timeline-col-left,
-.timeline-col-right {
-  grid-column: 1;
-}
-
-/* TABLET/DESKTOP (sm+): klassisk center-timeline */
-@media (min-width: 640px) {
-  .timeline-row {
-    grid-template-columns: 1fr 2px 1fr;
-    gap: 1.5rem; /* = gap-6 */
-    margin-bottom: 3rem; /* = mb-12 */
+/* =================================================================== */
+/* Base                                                                */
+/* =================================================================== */
+@layer base {
+  html {
+    @apply bg-zinc-50 text-zinc-700 antialiased transition-colors;
+    scroll-behavior: smooth;
   }
-  .timeline-center-col {
-    display: block;
-    grid-column: 2 / 3;
-    min-height: 2.5rem; /* buffer til dot/år */
+  html.dark {
+    @apply text-zinc-300;
+    background-color: #07080c;
   }
-  .timeline-col-left {
-    grid-column: 1 / 2;
+  body {
+    @apply font-sans leading-relaxed;
   }
-  .timeline-col-right {
-    grid-column: 3 / 4;
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-zinc-900 dark:text-white;
+    letter-spacing: -0.015em;
+  }
+  b,
+  strong {
+    @apply font-semibold text-zinc-900 dark:text-white;
+  }
+  ::selection {
+    @apply bg-indigo-500/25;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-indigo-500;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-/* Dot og årstal: skjult på mobil, vist fra sm+ */
-.timeline-dot--center {
-  @apply hidden sm:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-blue-500 shadow-lg;
-}
-
-/* ===== Ensartet år-label i midten ===== */
-.timeline-year {
-  @apply hidden sm:block absolute text-sm font-mono tracking-wide transition-colors duration-300;
-  top: 50%;
-  transform: translateY(-50%);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  padding: 0.15rem 0.5rem;
-  border-radius: 9999px;
-  min-width: 3.2rem;
-  text-align: center;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); /* lille shadow så den ikke flyder ud */
-}
-
-/* Light mode = samme som card */
-.timeline-year {
-  background: #ffffff; /* matcher bg-white */
-  color: #374151; /* gray-700 tekst */
-}
-
-/* Dark mode = samme som card */
-.dark .timeline-year {
-  background: #1f2937; /* matcher bg-gray-800 */
-  color: #d1d5db; /* gray-300 tekst */
-}
-
-.timeline-year:hover {
-  @apply text-blue-600 dark:text-blue-400;
-}
-
-.timeline-year--right {
-  left: 50%;
-  /* offset = halvdelen af dot + gap */
-  transform: translate(calc(var(--dot) / 2 + var(--gap)), -50%);
-  text-align: left;
-}
-
-.timeline-year--left {
-  right: 50%;
-  transform: translate(calc(-1 * (var(--dot) / 2 + var(--gap))), -50%);
-  text-align: right;
-}
-
-/* Lidt ekstra plads, hvis teksterne kommer tæt på linjen på små skærme */
-@media (max-width: 768px) {
-  .timeline-year--left {
-    margin-right: 0.5rem;
+/* =================================================================== */
+/* Components                                                          */
+/* =================================================================== */
+@layer components {
+  /* ---------- Ambient background ---------- */
+  .bg-decor {
+    @apply pointer-events-none fixed inset-0 -z-10 overflow-hidden;
   }
-  .timeline-year--right {
-    margin-left: 0.5rem;
+  .bg-decor::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        40rem 28rem at 12% -6%,
+        rgb(99 102 241 / 0.16),
+        transparent 70%
+      ),
+      radial-gradient(
+        36rem 26rem at 92% 4%,
+        rgb(168 85 247 / 0.13),
+        transparent 70%
+      ),
+      radial-gradient(
+        40rem 30rem at 50% 108%,
+        rgb(14 165 233 / 0.1),
+        transparent 70%
+      );
+  }
+  .bg-decor::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgb(24 24 27 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(24 24 27 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 30%, transparent 75%);
+  }
+  .dark .bg-decor::before {
+    background:
+      radial-gradient(
+        40rem 28rem at 12% -6%,
+        rgb(99 102 241 / 0.22),
+        transparent 70%
+      ),
+      radial-gradient(
+        36rem 26rem at 92% 4%,
+        rgb(168 85 247 / 0.16),
+        transparent 70%
+      ),
+      radial-gradient(
+        40rem 30rem at 50% 108%,
+        rgb(14 165 233 / 0.12),
+        transparent 70%
+      );
+  }
+  .dark .bg-decor::after {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  }
+
+  /* Mouse-following light; positioned via transform by CursorGlow. */
+  .cursor-glow {
+    @apply pointer-events-none fixed top-0 left-0 -z-10 h-[280px] w-[280px] rounded-full opacity-0 transition-opacity duration-700;
+    margin: -140px 0 0 -140px;
+    will-change: transform;
+    background: radial-gradient(
+      circle,
+      rgb(99 102 241 / 0.18),
+      rgb(168 85 247 / 0.08) 40%,
+      transparent 70%
+    );
+  }
+  .dark .cursor-glow {
+    background: radial-gradient(
+      circle,
+      rgb(99 102 241 / 0.22),
+      rgb(168 85 247 / 0.09) 40%,
+      transparent 70%
+    );
+  }
+  .cursor-glow[data-visible="true"] {
+    @apply opacity-100;
+  }
+
+  /* ---------- Text helpers ---------- */
+  .text-gradient {
+    @apply bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-400 bg-clip-text text-transparent;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400;
+  }
+  .text-muted {
+    @apply text-zinc-600 dark:text-zinc-400;
+  }
+  .link-inline {
+    @apply mt-4 inline-block text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400;
+  }
+
+  /* ---------- Header ---------- */
+  .nav-shell {
+    @apply mx-auto flex max-w-5xl items-center justify-between rounded-2xl border px-3 py-2 shadow-sm backdrop-blur-xl sm:px-4
+           border-zinc-200/70 bg-white/70 shadow-zinc-900/5
+           dark:border-white/10 dark:bg-zinc-900/60 dark:shadow-black/20;
+  }
+  .nav-logo {
+    @apply flex items-center gap-2.5 font-semibold tracking-tight text-zinc-900 dark:text-white;
+  }
+  .nav-monogram {
+    @apply grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-indigo-500 via-violet-500 to-sky-400 text-xs font-bold text-white shadow-md shadow-indigo-500/30;
+  }
+  .nav-link {
+    @apply rounded-lg px-3 py-1.5 text-sm font-medium transition-colors
+           text-zinc-600 hover:bg-zinc-900/5 hover:text-zinc-900
+           dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-white;
+  }
+  .nav-link--active {
+    @apply bg-zinc-900/5 text-zinc-900 dark:bg-white/10 dark:text-white;
+  }
+
+  /* ---------- Footer ---------- */
+  .site-footer {
+    @apply mt-24 border-t border-zinc-200/70 py-10 text-sm dark:border-white/10;
+  }
+
+
+  /* ---------- Tags / badges / chips ---------- */
+  .tag {
+    @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors
+           border-zinc-200 bg-zinc-100/80 text-zinc-700
+           dark:border-white/10 dark:bg-white/5 dark:text-zinc-300;
+  }
+  .badge {
+    @apply inline-flex items-center gap-2 truncate rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors
+           border-zinc-200 bg-white/70 text-zinc-700 hover:border-indigo-300 hover:text-zinc-900
+           dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:border-indigo-400/40 dark:hover:text-white;
+  }
+  .icon {
+    @apply h-4 w-4;
+  }
+
+  /* ---------- Page containers / headings ---------- */
+  .page-main {
+    @apply mx-auto max-w-4xl px-4 py-14 sm:py-20;
+  }
+  .page-title {
+    @apply mb-4 text-center text-4xl font-semibold tracking-tight sm:text-5xl;
+  }
+  .section-heading {
+    @apply mb-6 text-xl font-semibold tracking-tight sm:text-2xl;
+  }
+  .section-title {
+    @apply mt-10 text-center text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+  .title-accent {
+    @apply mx-auto mt-3 mb-10 h-1 w-16 rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-400;
+  }
+  .title-accent-left {
+    @apply -mt-3 mb-6 h-1 w-12 rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-400;
+  }
+
+  /* ---------- Cards ---------- */
+  .card {
+    @apply rounded-2xl border p-6 backdrop-blur-xl transition-colors duration-300 md:p-8
+           border-zinc-200/80 bg-white/70 shadow-sm shadow-zinc-900/[0.03]
+           dark:border-white/[0.08] dark:bg-white/[0.03] dark:shadow-none;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300/70 hover:shadow-xl hover:shadow-indigo-500/10
+           dark:hover:border-indigo-400/30 dark:hover:bg-white/[0.05];
+  }
+  .card > *:last-child {
+    @apply mb-0;
+  }
+  .card-full {
+    @apply h-full;
+  }
+  .card-title-md {
+    @apply mb-3 text-lg font-semibold;
+  }
+  .card-title-xl {
+    @apply mb-3 text-xl font-semibold;
+  }
+  .icon-tile {
+    @apply mb-4 grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-indigo-500/15 to-violet-500/15 text-indigo-600 ring-1 ring-indigo-500/20 dark:text-indigo-300;
+  }
+  .gradient-border {
+    @apply relative overflow-hidden rounded-3xl p-px;
+    background: linear-gradient(
+      135deg,
+      rgb(99 102 241 / 0.6),
+      rgb(168 85 247 / 0.35),
+      rgb(14 165 233 / 0.5)
+    );
+  }
+  .gradient-border > * {
+    @apply rounded-[calc(1.5rem-1px)] bg-white/90 dark:bg-[#0c0d13]/95;
+  }
+
+  /* ---------- Home ---------- */
+  .hero-scene {
+    @apply relative mx-auto aspect-square w-full max-w-[480px];
+  }
+  .hero-scene::before {
+    content: "";
+    @apply pointer-events-none absolute inset-[12%] -z-10 rounded-full bg-gradient-to-br from-indigo-500/35 via-violet-500/25 to-sky-400/35 blur-3xl;
+  }
+  .status-pill {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur
+           border-zinc-200 bg-white/70 text-zinc-700
+           dark:border-white/10 dark:bg-white/5 dark:text-zinc-300;
+  }
+  .status-dot {
+    @apply relative flex h-2 w-2;
+  }
+  .status-dot::before {
+    content: "";
+    @apply absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75;
+  }
+  .status-dot::after {
+    content: "";
+    @apply relative inline-flex h-2 w-2 rounded-full bg-emerald-500;
+  }
+  .browser-frame {
+    @apply overflow-hidden rounded-xl border shadow-2xl
+           border-zinc-200 bg-white shadow-zinc-900/10
+           dark:border-white/10 dark:bg-zinc-900 dark:shadow-black/40;
+  }
+  .browser-bar {
+    @apply flex items-center gap-1.5 border-b px-3 py-2 border-zinc-200 bg-zinc-50 dark:border-white/10 dark:bg-white/5;
+  }
+  .browser-bar > span {
+    @apply h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-white/15;
+  }
+
+  /* ---------- Projects ---------- */
+  .projects-page {
+    @apply mx-auto max-w-5xl px-4 py-14 sm:py-20;
+  }
+  .project-grid {
+    @apply grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3;
+  }
+  .project-card {
+    @apply flex flex-col overflow-hidden rounded-2xl border backdrop-blur-xl transition-all duration-300
+           border-zinc-200/80 bg-white/70 shadow-sm shadow-zinc-900/[0.03]
+           hover:-translate-y-1 hover:border-indigo-300/70 hover:shadow-xl hover:shadow-indigo-500/10
+           dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-indigo-400/30;
+  }
+  .project-image {
+    @apply h-44 w-full border-b border-zinc-200/80 object-cover object-top dark:border-white/[0.08];
+  }
+  .project-status {
+    @apply absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-50/90 px-2.5 py-0.5 text-xs font-semibold text-amber-700 shadow-sm backdrop-blur
+           dark:border-amber-400/30 dark:bg-amber-950/70 dark:text-amber-300;
+  }
+  .project-content {
+    @apply flex flex-1 flex-col p-5;
+  }
+  .project-title {
+    @apply mb-2 text-lg leading-snug font-semibold text-zinc-900 dark:text-white;
+  }
+  .project-description {
+    @apply mb-4 text-sm text-zinc-600 dark:text-zinc-400;
+  }
+  .project-tags {
+    @apply mb-5 flex flex-wrap gap-1.5;
+  }
+  .project-links {
+    @apply flex gap-2;
+  }
+  .earlier-projects {
+    @apply mt-20;
+  }
+  .current-projects {
+    @apply mt-4;
+  }
+  .table-shell {
+    @apply overflow-hidden rounded-2xl border backdrop-blur-xl border-zinc-200/80 bg-white/70 dark:border-white/[0.08] dark:bg-white/[0.03];
+  }
+  .project-table {
+    @apply w-full border-collapse text-left;
+  }
+  .project-table thead {
+    @apply border-b border-zinc-200/80 bg-zinc-50/80 dark:border-white/[0.08] dark:bg-white/[0.03];
+  }
+  .project-table th {
+    @apply px-4 py-3 align-top text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400;
+  }
+  .project-table tbody tr {
+    @apply transition-colors hover:bg-zinc-50 dark:hover:bg-white/[0.03];
+  }
+  .project-table td {
+    @apply px-4 py-4 align-top text-sm text-zinc-700 dark:text-zinc-300;
+  }
+
+  /* ---------- Timeline (Education & Work) ---------- */
+  .tl-timeline {
+    @apply relative mt-14 space-y-8 md:space-y-12;
+  }
+  /* Rail line: under the nodes on mobile, centred on desktop */
+  .tl-timeline::before {
+    content: "";
+    @apply absolute top-6 bottom-6 left-5 w-px bg-gradient-to-b from-indigo-500/60 via-violet-500/30 to-transparent
+           sm:left-6 md:left-1/2 md:-translate-x-1/2;
+  }
+  /* Mobile: [node | card]. Desktop: [card | node | years], alternating sides. */
+  .tl-item {
+    @apply relative grid grid-cols-[2.5rem_1fr] gap-4 sm:grid-cols-[3rem_1fr] sm:gap-6 md:grid-cols-[1fr_3.5rem_1fr] md:gap-x-8;
+  }
+  .tl-rail {
+    @apply col-start-1 row-start-1 flex justify-center pt-5 md:col-start-2;
+  }
+  .tl-card-wrap {
+    @apply col-start-2 row-start-1 rounded-2xl transition-[translate,box-shadow] duration-300 ease-out
+           group-hover:-translate-y-1.5 group-hover:shadow-xl group-hover:shadow-indigo-500/15;
+  }
+  .tl-card-wrap.gradient-border {
+    @apply rounded-3xl;
+  }
+  .tl-aside {
+    @apply hidden pt-5 md:row-start-1 md:block;
+  }
+  .tl-item--left .tl-card-wrap {
+    @apply md:col-start-1 md:group-hover:translate-x-1;
+  }
+  .tl-item--left .tl-aside {
+    @apply md:col-start-3 md:text-left;
+  }
+  .tl-item--right .tl-card-wrap {
+    @apply md:col-start-3 md:group-hover:-translate-x-1;
+  }
+  .tl-item--right .tl-aside {
+    @apply md:col-start-1 md:text-right;
+  }
+  .tl-years {
+    @apply text-3xl font-semibold tracking-tight text-zinc-400 transition-colors duration-300 group-hover:text-indigo-500 dark:text-zinc-600 dark:group-hover:text-indigo-400;
+  }
+  .tl-years.text-gradient {
+    @apply text-transparent group-hover:text-transparent;
+  }
+  .tl-aside-sub {
+    @apply mt-1 text-xs font-medium text-zinc-500;
+  }
+  .tl-node {
+    @apply relative z-10 grid h-10 w-10 place-items-center rounded-2xl border text-[11px] font-bold tracking-tight shadow-sm ring-4 transition-transform duration-300 sm:h-12 sm:w-12 sm:text-xs
+           border-zinc-200 bg-white text-indigo-600 ring-zinc-50 group-hover:scale-110
+           dark:border-white/10 dark:bg-zinc-900 dark:text-indigo-300 dark:ring-[#07080c];
+  }
+  .tl-node--current {
+    @apply border-transparent bg-gradient-to-br from-indigo-500 via-violet-500 to-sky-400 text-white shadow-lg shadow-indigo-500/40 dark:text-white;
+  }
+  .tl-node--current::after {
+    content: "";
+    @apply absolute -inset-1 -z-10 animate-ping rounded-2xl bg-indigo-500/30;
+    animation-duration: 2.4s;
+  }
+  .tl-card {
+    @apply rounded-2xl border p-6 backdrop-blur-xl transition-colors duration-300 sm:p-7
+           border-zinc-200/80 bg-white/70 shadow-sm shadow-zinc-900/[0.03] group-hover:border-indigo-300/70
+           dark:border-white/[0.08] dark:bg-white/[0.03] dark:shadow-none dark:group-hover:border-indigo-400/30;
+  }
+  /* Current entry: card sits inside the gradient frame */
+  .gradient-border > .tl-card {
+    @apply rounded-[calc(1.5rem-1px)] border-0 bg-white/95 dark:bg-[#0c0d13]/95;
+  }
+  .tl-title {
+    @apply text-lg leading-snug font-semibold sm:text-xl;
+  }
+  .tl-org {
+    @apply mt-1 text-sm font-medium text-indigo-600 dark:text-indigo-400;
+  }
+  .tl-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap
+           border-zinc-200 bg-zinc-100 text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300;
+  }
+  .tl-badge--current {
+    @apply border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300;
+  }
+  .tl-meta {
+    @apply mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-zinc-500;
+  }
+  .tl-highlight {
+    @apply flex gap-2.5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300;
+  }
+  .tl-check {
+    @apply mt-0.5 h-4 w-4 shrink-0 rounded-full bg-indigo-500/10 p-0.5 text-indigo-600 dark:text-indigo-400;
+  }
+  .tl-projects {
+    @apply mt-6 border-t pt-4 border-zinc-200/80 dark:border-white/[0.08];
+  }
+  .tl-projects-label {
+    @apply mb-2 text-xs font-semibold tracking-wider text-zinc-500 uppercase;
+  }
+  .tl-project {
+    @apply inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors
+           border-zinc-200 bg-white/60 text-zinc-700 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300;
+  }
+  .tl-project--link {
+    @apply hover:border-indigo-300 hover:text-indigo-700 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-page {
+    @apply flex justify-center px-4 py-14 md:py-20;
+  }
+  .contact-container {
+    @apply w-full max-w-4xl rounded-3xl border p-6 backdrop-blur-xl md:p-8
+           border-zinc-200/80 bg-white/70 shadow-sm shadow-zinc-900/[0.03]
+           dark:border-white/[0.08] dark:bg-white/[0.03];
+  }
+  .contact-sidebar {
+    @apply rounded-2xl border p-6 text-sm
+           border-zinc-200/80 bg-zinc-50/80 text-zinc-700
+           dark:border-white/[0.06] dark:bg-white/[0.03] dark:text-zinc-300;
+  }
+  .contact-icons {
+    @apply flex flex-col gap-3;
+  }
+  .hex-icon {
+    @apply -mx-2 flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-zinc-900/5 dark:hover:bg-white/5;
+  }
+  .hex {
+    @apply grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 shadow-sm shadow-indigo-500/30;
+  }
+  .hex .icon {
+    @apply h-4 w-4 text-white;
+  }
+  .hex-label {
+    @apply text-sm text-zinc-700 dark:text-zinc-300;
+    overflow-wrap: anywhere;
+  }
+  .contact-title {
+    @apply mb-2 text-3xl font-semibold tracking-tight sm:text-4xl;
+  }
+  .contact-subtitle {
+    @apply mb-8 text-zinc-600 dark:text-zinc-400;
+  }
+  .contact-form {
+    @apply space-y-5;
+  }
+  .form-group {
+    @apply space-y-1.5;
+  }
+  .form-label {
+    @apply flex items-center gap-2 text-sm font-medium text-zinc-800 dark:text-zinc-200;
+  }
+  .form-input,
+  .form-textarea {
+    @apply w-full rounded-xl border px-4 py-3 text-sm transition outline-none
+           border-zinc-200 bg-white text-zinc-900 placeholder:text-zinc-400
+           focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/15
+           dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-zinc-500
+           dark:focus:border-indigo-400/60;
+  }
+  .form-button {
+    @apply btn-primary btn-lg;
+  }
+  .form-success {
+    @apply mt-2 text-sm text-emerald-600 dark:text-emerald-400;
+  }
+  .form-error {
+    @apply mt-2 text-sm text-red-600 dark:text-red-400;
+  }
+
+  /* ---------- About ---------- */
+  .about-section {
+    @apply mt-6;
+  }
+  .about-grid {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8;
+  }
+  .about-grid-start {
+    @apply items-start;
+  }
+  .about-card-center {
+    @apply flex flex-col items-center gap-6 p-6 md:p-8;
+  }
+  /* Portrait frame: the photo is a tight 2:3 close-up, so a circle always
+     clipped ears/chin. 3:4 matches the face, anchored slightly above center. */
+  .avatar-ring {
+    @apply aspect-[3/4] w-36 rotate-[-2deg] rounded-[1.75rem] bg-gradient-to-br from-indigo-500 via-violet-500 to-sky-400 p-[3px] shadow-xl shadow-indigo-500/20 transition-transform duration-300 hover:rotate-0;
+  }
+  .avatar-img {
+    @apply h-full w-full rounded-[calc(1.75rem-3px)] object-cover object-[50%_30%];
+  }
+  .about-cta {
+    @apply inline-flex flex-col items-center gap-3;
+  }
+  .cta-row {
+    @apply flex w-max gap-2;
+  }
+  .emoji-list {
+    @apply space-y-5;
+  }
+  .emoji-list li {
+    @apply flex items-start gap-3;
+  }
+  .emoji-list li > span {
+    @apply grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-zinc-100 text-base dark:bg-white/5;
+  }
+  .emoji-list li > p {
+    @apply leading-relaxed text-zinc-600 dark:text-zinc-400;
+  }
+  .resume-menu {
+    @apply menu-panel absolute left-0 mt-2 w-44;
+  }
+  .resume-item {
+    @apply menu-item;
+  }
+
+  /* ---------- Progress list ---------- */
+  .progress-list {
+    @apply space-y-3;
+  }
+  .progress-item {
+    @apply flex items-start gap-3;
+  }
+  .progress-dot {
+    @apply mt-1.5 h-3 w-3 shrink-0 rounded-full bg-zinc-300 dark:bg-white/15;
+  }
+  .progress-dot--active {
+    @apply relative bg-emerald-500;
+  }
+  .progress-dot--active::after {
+    content: "";
+    @apply absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-75;
+  }
+  .progress-label {
+    @apply text-zinc-600 dark:text-zinc-400;
+  }
+  .progress-label--active {
+    @apply font-semibold text-zinc-900 dark:text-white;
+  }
+  .progress-badge {
+    @apply ml-2 inline-flex items-center rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400;
+  }
+
+  /* ---------- Marquee ---------- */
+  .scroll-container {
+    @apply relative overflow-hidden;
+    --marquee-speed: 50s;
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+  .scroll-track {
+    display: flex;
+    gap: 0.75rem;
+    width: max-content;
+    white-space: nowrap;
+    padding: 0.25rem 0.5rem;
+    will-change: transform;
+    animation: scroll-x var(--marquee-speed) linear infinite;
+  }
+  .group:hover .scroll-track {
+    animation-play-state: paused;
+  }
+
+  /* ---------- Skills ---------- */
+  .skill-chip {
+    @apply inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-sm font-medium transition-colors
+           border-zinc-200 bg-white/70 text-zinc-800 hover:border-indigo-300
+           dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-100 dark:hover:border-indigo-400/40;
+  }
+  .skill-chip--core {
+    @apply border-indigo-300/70 bg-indigo-50/70 dark:border-indigo-400/30 dark:bg-indigo-500/10;
+  }
+  .skill-chip--learning {
+    @apply border-dashed;
+  }
+  .skill-chip-icon {
+    @apply h-4 w-4 shrink-0 text-zinc-500 dark:text-zinc-400;
+  }
+  .skill-chip--core .skill-chip-icon {
+    @apply text-indigo-600 dark:text-indigo-300;
+  }
+  .level-dot {
+    @apply inline-block h-2 w-2 shrink-0 rounded-full;
+  }
+  .level-dot--core {
+    @apply bg-indigo-500;
+  }
+  .level-dot--practical {
+    @apply bg-emerald-500;
+  }
+  .level-dot--learning {
+    @apply bg-amber-500;
+  }
+  .level-legend {
+    @apply flex items-start gap-2.5 rounded-xl border p-3 border-zinc-200/80 bg-white/60 dark:border-white/[0.08] dark:bg-white/[0.03];
+  }
+  .level-badge {
+    @apply shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap;
+  }
+  .level-badge--core {
+    @apply border-indigo-500/25 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300;
+  }
+  .level-badge--practical {
+    @apply border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300;
+  }
+  .level-badge--learning {
+    @apply border-dashed border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300;
+  }
+  .core-card {
+    @apply flex flex-col gap-3 rounded-2xl border p-4 backdrop-blur-xl transition-colors
+           border-zinc-200/80 bg-white/70 hover:border-indigo-300/70
+           dark:border-white/[0.08] dark:bg-white/[0.03] dark:hover:border-indigo-400/30;
+  }
+  .core-card-icon {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-indigo-500/15 to-violet-500/15 text-indigo-600 ring-1 ring-indigo-500/20 dark:text-indigo-300;
+  }
+  .core-card-title {
+    @apply text-base leading-tight font-semibold;
+  }
+  .core-card-projects {
+    @apply text-xs leading-relaxed text-zinc-700 dark:text-zinc-300;
+  }
+  .core-card-link {
+    @apply font-medium text-indigo-600 underline-offset-2 hover:underline dark:text-indigo-400;
+  }
+  .skill-category--secondary {
+    @apply bg-zinc-50/60 dark:bg-white/[0.02];
+  }
+
+  /* ---------- Certificates ---------- */
+  .cert-card {
+    @apply flex flex-col overflow-hidden rounded-2xl border backdrop-blur-xl transition-all duration-300
+           border-zinc-200/80 bg-white/70 shadow-sm shadow-zinc-900/[0.03]
+           hover:-translate-y-1 hover:border-indigo-300/70 hover:shadow-xl hover:shadow-indigo-500/10
+           dark:border-white/[0.08] dark:bg-white/[0.03] dark:shadow-none dark:hover:border-indigo-400/30;
+  }
+  /* Stage for the certificate "paper" */
+  .cert-preview {
+    @apply relative block w-full cursor-zoom-in overflow-hidden border-b px-7 pt-6 pb-5
+           border-zinc-200/80 bg-gradient-to-br from-indigo-50 via-violet-50 to-sky-50
+           dark:border-white/[0.08] dark:from-indigo-500/10 dark:via-violet-500/10 dark:to-sky-500/10;
+  }
+  .cert-preview::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0;
+    background-image: radial-gradient(rgb(99 102 241 / 0.18) 1px, transparent 1px);
+    background-size: 14px 14px;
+    mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  }
+  .cert-paper {
+    @apply relative block aspect-[9/7] w-full -rotate-2 overflow-hidden rounded-md bg-white shadow-lg ring-1 shadow-zinc-900/15 ring-zinc-900/5 transition-transform duration-500
+           group-hover:scale-[1.03] group-hover:rotate-0 dark:shadow-black/50 dark:ring-white/10;
+  }
+  .cert-topic {
+    @apply absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-lg border shadow-sm backdrop-blur
+           border-zinc-200 bg-white/90 text-indigo-600
+           dark:border-white/10 dark:bg-zinc-900/80 dark:text-indigo-300;
+  }
+  .cert-body {
+    @apply flex flex-1 flex-col p-5;
+  }
+  .cert-date {
+    @apply font-mono text-[11px] tracking-wide text-zinc-500 uppercase;
+  }
+  .cert-title {
+    @apply mt-1.5 line-clamp-3 text-base leading-snug font-semibold text-zinc-900 dark:text-white;
+  }
+  .cert-issuer {
+    @apply mt-1 flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400;
+  }
+  .cert-issuer svg {
+    @apply text-[#0a66c2] dark:text-sky-400;
+  }
+  .cert-actions {
+    @apply mt-auto flex items-center gap-2 pt-5;
+  }
+  .cert-action {
+    @apply inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors
+           text-zinc-600 hover:bg-zinc-900/5 hover:text-zinc-900
+           dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white;
+  }
+  .cert-action--primary {
+    @apply border border-indigo-500/30 bg-indigo-500/10 text-indigo-700 hover:bg-indigo-500/20 hover:text-indigo-800
+           dark:border-indigo-400/30 dark:text-indigo-300 dark:hover:bg-indigo-500/20 dark:hover:text-indigo-200;
+  }
+
+  /* Native <dialog>: Esc, focus trap and backdrop come for free. */
+  .cert-dialog {
+    @apply m-auto max-h-[92dvh] w-[min(42rem,92vw)] overflow-y-auto rounded-2xl border p-0 shadow-2xl
+           border-zinc-200 bg-white text-zinc-700
+           dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-300;
+  }
+  .cert-dialog[open] {
+    animation: dialog-in 0.25s cubic-bezier(0.21, 0.6, 0.35, 1);
+  }
+  .cert-dialog::backdrop {
+    @apply bg-zinc-950/60 backdrop-blur-sm;
+  }
+  .cert-dialog-image {
+    @apply relative border-b p-6 pb-5 border-zinc-200 bg-gradient-to-br from-indigo-50 via-violet-50 to-sky-50
+           dark:border-white/10 dark:from-indigo-500/10 dark:via-violet-500/10 dark:to-sky-500/10;
+  }
+  .cert-dialog-close {
+    @apply absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-lg border shadow-sm transition-colors
+           border-zinc-200 bg-white/90 text-zinc-600 hover:text-zinc-900
+           dark:border-white/10 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:text-white;
   }
 }
 
-/* ===== Contact ===== */
-.contact-section {
-  @apply max-w-3xl mx-auto px-4 py-12 sm:py-16;
-}
-.contact-title {
-  @apply text-3xl sm:text-4xl font-bold text-center mb-6 text-gray-900 dark:text-white;
-}
-.contact-description {
-  @apply text-center text-gray-600 dark:text-gray-300 mb-10;
-}
-.contact-info {
-  @apply mb-8 text-sm text-gray-700 dark:text-gray-300 space-y-2;
-}
-.contact-form {
-  @apply space-y-6;
-}
-.contact-input,
-.contact-textarea {
-  @apply w-full p-3 border border-gray-300 dark:border-gray-700 rounded bg-white dark:bg-gray-800 text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition;
-}
-.contact-button {
-  @apply bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition;
-}
-.contact-button:disabled {
-  @apply opacity-50 cursor-not-allowed;
-}
-.contact-page {
-  @apply flex justify-center px-4 py-12 md:py-20 bg-slate-100 dark:bg-gray-900;
-}
-.contact-container {
-  @apply max-w-3xl w-full p-6 bg-white dark:bg-gray-800 rounded-lg shadow-md;
-}
-.contact-subtitle {
-  @apply text-center text-gray-600 dark:text-gray-300 mb-8;
-}
-.form-group {
-  @apply space-y-2;
-}
-.form-label {
-  @apply flex items-center gap-2 text-gray-800 dark:text-white font-medium mb-1;
-}
-.form-input,
-.form-textarea {
-  @apply w-full p-3 rounded bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white placeholder:text-gray-400 dark:placeholder-gray-300;
-}
-.form-button {
-  @apply bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded transition;
-}
-.icon {
-  @apply w-4 h-4;
-}
-.form-success {
-  @apply text-green-600 dark:text-green-400 text-sm mt-2;
-}
-.form-error {
-  @apply text-red-600 dark:text-red-400 text-sm mt-2;
-}
-.contact-sidebar {
-  @apply bg-gray-100 dark:bg-gray-700 rounded-lg p-6 shadow text-sm text-gray-700 dark:text-gray-300;
-}
-.contact-info p {
-  @apply mb-3;
-}
-.contact-icons {
-  @apply flex flex-col gap-6;
-}
-.hex-icon {
-  @apply flex flex-col items-center text-center transition-transform hover:scale-105;
-}
-.hex {
-  @apply w-14 h-14 flex items-center justify-center;
-  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
-  background-color: #475569;
-  transition: background-color 0.3s ease;
-}
-.dark .hex {
-  background-color: #426ba4;
-}
-.hex .icon {
-  @apply w-6 h-6 text-white;
-}
-.hex-label {
-  @apply text-sm mt-2 text-gray-800 dark:text-gray-200;
-  word-break: break-word;
-  max-width: 200px;
-}
-
-/* ===== About ===== */
-.about-page {
-  @apply max-w-4xl mx-auto px-4 py-16;
-}
-.about-title {
-  @apply text-4xl font-bold mb-6 text-center;
-}
-.about-lead {
-  @apply text-lg leading-relaxed mb-10 text-center;
-}
-.about-section {
-  @apply mt-6;
-}
-.about-grid {
-  @apply grid gap-6 md:gap-8 grid-cols-1 md:grid-cols-2;
-}
-.avatar-ring {
-  @apply p-1 rounded-full bg-gradient-to-r from-purple-500 to-blue-500;
-}
-.emoji-list {
-  @apply space-y-4;
-}
-.emoji-list li {
-  @apply flex items-start gap-3 text-gray-900 dark:text-gray-100;
-}
-.emoji-list li > span {
-  @apply text-lg leading-6;
-}
-.emoji-list li > p {
-  @apply leading-relaxed text-gray-700 dark:text-gray-300;
-}
-
-/* ===== Buttons ===== */
-.btn-primary {
-  @apply px-4 py-2 rounded-lg text-white text-sm font-medium shadow transition bg-gradient-to-r from-purple-500 to-blue-500 hover:opacity-90;
-}
-.btn-blue {
-  @apply px-4 py-2 rounded-lg text-white text-sm font-medium shadow transition bg-blue-600 hover:bg-blue-700;
-}
-.btn-neutral {
-  @apply px-4 py-2 rounded-lg text-white text-sm font-medium shadow transition bg-gray-700 hover:bg-gray-600;
-}
-.btn-gradient {
-  @apply px-4 py-2 rounded-lg text-white text-sm font-medium shadow transition bg-gradient-to-r from-purple-500 to-blue-500 hover:opacity-90;
-}
-
-/* ===== Marquee (scroll) ===== */
 @keyframes scroll-x {
   from {
     transform: translateX(0);
   }
   to {
     transform: translateX(-50%);
-  } /* virker fordi du duplikerer arrayet */
+  }
 }
 
-.scroll-container {
-  @apply relative overflow-hidden;
-  --marquee-speed: 50s; /* ⬅️ større tal = langsommere. Prøv 50–60s */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* selve båndet */
-.scroll-track {
-  display: flex;
-  gap: 0.75rem;
-  width: max-content;
-  white-space: nowrap;
-  padding: 0.25rem 0.5rem;
-  will-change: transform;
-  animation: scroll-x var(--marquee-speed) linear infinite;
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* Pause når kortet (med .group) hoveres */
-.group:hover .scroll-track {
-  animation-play-state: paused;
+.fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.21, 0.6, 0.35, 1) both;
 }
 
-/* Presets via data-attr (valgfrit) */
-.scroll-container[data-speed="slow"] {
-  --marquee-speed: 60s;
-}
-.scroll-container[data-speed="medium"] {
-  --marquee-speed: 45s;
-}
-.scroll-container[data-speed="fast"] {
-  --marquee-speed: 30s;
-}
-
-/* Tilgængelighed */
 @media (prefers-reduced-motion: reduce) {
-  .scroll-track {
+  .scroll-track,
+  .fade-up,
+  .cert-dialog[open],
+  .tl-node--current::after {
     animation: none;
   }
 }
 
-/* =================================================================== */
-/* ===================  SKILLS: nye semantiske klasser  ============== */
-/* =================================================================== */
-
-/* Utilities for icons & small gaps */
-.i-lg {
-  @apply text-xl;
-}
-.i-sm {
-  @apply w-5 h-5;
-}
-.grid-gap {
-  @apply gap-3;
-}
-
-/* Two-column reusable layout */
-.two-col {
-  @apply grid md:grid-cols-2 gap-6;
-}
-
-/* Auto grid with 160px min (erstatter inline arbitrary i JSX) */
-.auto-grid-160 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 1.25rem; /* 5 */
-}
-
-@media (min-width: 640px) {
-  .auto-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1024px) {
-  .auto-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Timeline cards slide in from their side as they scroll into view.
+   Uses `transform` so it composes with the hover lift (which uses `translate`).
+   Browsers without scroll timelines simply show the cards. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .tl-item--left .tl-card-wrap,
+    .tl-item--right .tl-card-wrap {
+      animation: tl-slide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .tl-item--left .tl-card-wrap {
+      --tl-from: -48px;
+    }
+    .tl-item--right .tl-card-wrap {
+      --tl-from: 48px;
+    }
   }
 }
 
-/* Chip intern struktur */
-.chip-inner {
-  @apply h-full flex items-center gap-2;
-}
-.chip-icon {
-  @apply w-5 h-5 shrink-0;
-}
-.chip-label {
-  @apply min-w-0 font-medium text-sm leading-tight;
-}
-
-/* Certificates list */
-.cert-grid {
-  @apply grid sm:grid-cols-2 gap-5 mt-4;
-}
-
-.cert-card {
-  @apply text-left rounded-xl border border-gray-200 dark:border-gray-800
-         bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800
-         transition-colors p-4;
-}
-
-.cert-head {
-  @apply flex items-center gap-6;
-}
-
-.cert-logo {
-  /* før: w-40 h-40 */
-  @apply relative w-28 h-28 sm:w-40 sm:h-40 shrink-0 rounded-2xl overflow-hidden bg-gray-100 dark:bg-gray-700;
-}
-/* Brug ren CSS her – @apply kan ikke sætte !important */
-.img-contain {
-  object-fit: contain !important;
-  padding: 0.5rem !important;
-}
-
-.cert-meta {
-  @apply flex-1;
-}
-.cert-title {
-  @apply font-semibold leading-tight text-xl;
-}
-.cert-issuer {
-  @apply text-base text-gray-600 dark:text-gray-300;
-}
-.cert-date {
-  @apply text-sm text-gray-500 dark:text-gray-400;
-}
-
-.cert-actions {
-  @apply mt-4 flex gap-3;
-}
-
-/* Buttons supplerende */
-.btn-outline {
-  @apply px-3 py-1 rounded-lg text-sm font-medium
-         border border-gray-300 dark:border-gray-600
-         bg-white dark:bg-gray-800
-         text-gray-700 dark:text-gray-200
-         hover:bg-gray-100 dark:hover:bg-gray-700 transition;
-}
-
-/* Modal */
-.modal-overlay {
-  @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60;
-}
-.modal-panel {
-  @apply w-full max-w-lg rounded-2xl bg-white dark:bg-gray-900
-         border border-gray-200 dark:border-gray-800 shadow-xl;
-}
-.modal-header {
-  @apply flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-800;
-}
-.modal-close {
-  @apply px-3 py-1 text-sm rounded hover:bg-gray-100 dark:hover:bg-gray-800;
-}
-.modal-body {
-  @apply p-6 space-y-4;
-}
-.modal-text {
-  @apply text-sm text-gray-700 dark:text-gray-200 leading-relaxed;
-}
-.badge-row {
-  @apply flex flex-wrap gap-2;
-}
-.modal-footer {
-  @apply flex justify-end gap-3 px-6 py-4 border-t border-gray-200 dark:border-gray-800;
-}
-
-/* =================================================================== */
-/* ===================  ABOUT: semantiske hjælpeklasser  ============= */
-/* =================================================================== */
-
-.about-card-center {
-  @apply p-6 md:p-8 flex flex-col items-center gap-6;
-}
-.avatar-img {
-  @apply w-full h-full object-cover rounded-full;
-}
-
-.about-cta {
-  @apply inline-flex flex-col gap-3 items-center;
-}
-.cta-row {
-  @apply flex gap-3 w-max;
-}
-.btn-block {
-  @apply w-full;
-}
-
-/* Resume dropdown */
-.resume-menu {
-  @apply absolute left-0 mt-2 w-44 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 overflow-hidden z-20;
-}
-.resume-item {
-  @apply block px-4 py-2 text-sm text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700;
-}
-
-/* About layout tweaks */
-.about-grid-start {
-  @apply items-start;
-}
-.card-full {
-  @apply h-full;
-}
-
-/* Typografi helpers */
-.card-title-md {
-  @apply text-lg font-medium mb-3;
-}
-.card-title-xl {
-  @apply text-xl font-semibold mb-3;
-}
-.text-muted {
-  @apply text-gray-700 dark:text-gray-300;
-}
-.link-inline {
-  @apply inline-block mt-4 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline;
-}
-
-/* Progress list */
-.progress-list {
-  @apply space-y-3;
-}
-.progress-item {
-  @apply flex items-start gap-3;
-}
-.progress-dot {
-  @apply mt-1 h-3.5 w-3.5 rounded-full bg-gray-400/60 shrink-0;
-}
-.progress-dot--active {
-  @apply relative bg-green-500;
-}
-.progress-dot--active::after {
-  content: "";
-  @apply absolute inset-0 rounded-full bg-green-400 opacity-75;
-  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-/* mimic Tailwind's animate-ping */
-@keyframes ping {
-  75%,
-  100% {
-    transform: scale(2);
+@keyframes tl-slide-in {
+  from {
     opacity: 0;
+    transform: translateX(var(--tl-from, 0));
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
-.progress-label {
-  @apply text-gray-700 dark:text-gray-300;
-}
-.progress-label--active {
-  @apply text-gray-900 dark:text-white font-semibold;
-}
-.progress-badge {
-  @apply ml-2 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20;
-}
-
-/* (Ingen override af .mt-12 – brug Tailwinds egen utility i JSX) */

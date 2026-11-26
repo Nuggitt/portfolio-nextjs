@@ -94,8 +94,9 @@ export default function AboutPage() {
               <Image
                 src="/images/20200713_102544 5.jpg"
                 alt="Portrait of me"
-                width={112}
-                height={112}
+                width={288}
+                height={384}
+                sizes="144px"
                 className="avatar-img"
                 priority
               />
@@ -153,7 +154,7 @@ export default function AboutPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <button className="btn-neutral">GitHub</button>
+                  <button className="btn-outline">GitHub</button>
                 </Link>
               </div>
 
@@ -175,9 +176,9 @@ export default function AboutPage() {
               <li>
                 <span>👨‍💻</span>
                 <p>
-                  I&apos;m a recently graduated <b>Computer Science AP</b>{" "}
-                  student from Denmark with a passion for full-stack
-                  development.
+                  I&apos;m a <b>Computer Science AP</b> graduate from Denmark,
+                  now taking a top-up bachelor in Software Development at{" "}
+                  <b>EK København</b>.
                 </p>
               </li>
               <li>
@@ -208,7 +209,7 @@ export default function AboutPage() {
 
       {/* --- VALUES --- */}
       <section className="about-section mt-12">
-        <h1 className="page-title">Values</h1>
+        <h2 className="section-title">Values</h2>
         <div className="title-accent" />
         <motion.div
           initial={{ opacity: 0, y: 8 }}
@@ -229,7 +230,7 @@ export default function AboutPage() {
 
       {/* --- CURRENTLY DEVELOPING --- */}
       <section className="about-section mt-12">
-        <h1 className="page-title">Currently Developing</h1>
+        <h2 className="section-title">Currently Developing</h2>
         <div className="title-accent" />
 
         <div className="about-grid about-grid-start">
@@ -313,7 +314,7 @@ export default function AboutPage() {
 
       {/* --- TECH STACK --- */}
       <section className="about-section mt-12">
-        <h1 className="page-title">Tech Stack</h1>
+        <h2 className="section-title">Tech Stack</h2>
         <div className="title-accent" />
         <motion.div
           initial={{ opacity: 0, y: 8 }}

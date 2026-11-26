@@ -51,10 +51,10 @@ export default function ContactPage() {
 
   return (
     <div className="contact-page flex justify-center px-4 py-12 md:py-20">
-      <div className="contact-container grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="contact-container grid grid-cols-1 md:grid-cols-5 gap-8">
         {/* === Sidebar / Contact Info === */}
-        <div className="md:col-span-1 contact-sidebar">
-          <h2 className="text-2xl font-bold mb-4 text-gray-800 dark:text-white">
+        <div className="md:col-span-2 contact-sidebar">
+          <h2 className="text-xl font-semibold mb-5">
             Contact Info
           </h2>
 
@@ -126,7 +126,7 @@ export default function ContactPage() {
         </div>
 
         {/* === Main Form === */}
-        <div className="md:col-span-2">
+        <div className="md:col-span-3">
           <h2 className="contact-title">Contact</h2>
           <p className="contact-subtitle">
             Feel free to reach out for opportunities or questions!

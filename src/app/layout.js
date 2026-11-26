@@ -1,7 +1,16 @@
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import ThemeProvider from "@/components/themeProvider";
 import Footer from "@/components/footer";
+import CursorSparkles from "@/components/cursorSparkles";
+import CursorGlow from "@/components/cursorGlow";
+
+const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+});
 
 export const metadata = {
   metadataBase: new URL("https://portfolio.nuggit.dk"),
@@ -33,14 +42,18 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f1f5f9" }, // slate-100
-    { media: "(prefers-color-scheme: dark)", color: "#111827" },
-  ], // gray-900
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" }, // zinc-50
+    { media: "(prefers-color-scheme: dark)", color: "#07080c" },
+  ],
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Set theme before the first paint to prevent flash */}
         <script
@@ -60,8 +73,11 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="min-h-dvh bg-slate-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200 antialiased">
+      <body className="min-h-dvh">
         <ThemeProvider>
+          <div className="bg-decor" aria-hidden />
+          <CursorGlow />
+          <CursorSparkles />
           <div className="min-h-dvh flex flex-col">
             <Header />
             <main className="flex-1">{children}</main>
