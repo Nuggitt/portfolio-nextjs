@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useSyncExternalStore } from "react";
 
 const ThemeContext = createContext({ darkMode: null, setDarkMode: () => {} });
 
@@ -7,22 +7,27 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
+// The `dark` class on <html> is the single source of truth: the no-flash
+// script in layout.js sets it before paint, setDarkMode changes it, and React
+// reads it back through useSyncExternalStore (stable functions required).
+function subscribe(onChange) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+const getSnapshot = () => document.documentElement.classList.contains("dark");
+// Unknown on the server; the client value is applied right after hydration.
+const getServerSnapshot = () => null;
+
 export default function ThemeProvider({ children }) {
-  const [darkMode, setDarkMode] = useState(null);
+  const darkMode = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  // Just read the class the no-flash script already set
-  useEffect(() => {
-    const initial = document.documentElement.classList.contains("dark");
-    setDarkMode(initial);
+  const setDarkMode = useCallback((dark) => {
+    const root = document.documentElement;
+    root.classList.toggle("dark", dark);
+    root.style.colorScheme = dark ? "dark" : "light";
+    localStorage.setItem("theme", dark ? "dark" : "light");
   }, []);
-
-  // Keep DOM + storage in sync when user toggles
-  useEffect(() => {
-    if (darkMode === null) return;
-    document.documentElement.classList.toggle("dark", darkMode);
-    document.documentElement.style.colorScheme = darkMode ? "dark" : "light";
-    localStorage.setItem("theme", darkMode ? "dark" : "light");
-  }, [darkMode]);
 
   return (
     <ThemeContext.Provider value={{ darkMode, setDarkMode }}>

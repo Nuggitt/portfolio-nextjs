@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function ProjectsPage() {
   const currentProjects = [
     {
@@ -193,9 +195,12 @@ export default function ProjectsPage() {
               {project.status && (
                 <span className="project-status">{project.status}</span>
               )}
-              <img
+              <Image
                 src={project.image}
                 alt={project.title}
+                width={800}
+                height={500}
+                sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
                 className="project-image"
               />
               <div className="project-content">
