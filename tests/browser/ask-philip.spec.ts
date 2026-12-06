@@ -204,6 +204,7 @@ test("selects approved models without generating and reports the model that actu
   await stream(page, 0, encode({ type: "done", sources: [] }), true);
   await expect(picker).toBeEnabled();
   await expect(picker).toHaveValue(preferred.id);
+  await expect(transcript.getByRole("list", { name: "Sources" })).toHaveCount(0);
 
   const identityQuestion = "Hvilken model er du?";
   await send(page, identityQuestion);
@@ -295,13 +296,13 @@ test("streams text and approved sources, stops, recovers in place, clears, and a
   await expect(transcript.getByText("Stream cut short", { exact: true })).toHaveCount(0);
   await stream(page, 3, encode(
     { type: "delta", text: "Han studerer softwareudvikling.\n- Det er en top-up bachelor.\n- Studiet er i gang.\n\nSe uddannelsessiden for mere." },
-    { type: "done", related: true, sources: [{ id: "education", label: "Education", href: "/education" }] },
+    { type: "done", sources: [{ id: "education", label: "Education", href: "/education" }] },
   ), true);
   await expect(transcript.getByText("Han studerer softwareudvikling.", { exact: true })).toBeVisible();
   await expect(transcript.getByText("- Det er en top-up bachelor.", { exact: true })).toBeVisible();
   await expect(transcript.getByText("- Studiet er i gang.", { exact: true })).toBeVisible();
   await expect(transcript.getByText("Se uddannelsessiden for mere.", { exact: true })).toBeVisible();
-  await expect(transcript.getByRole("list", { name: "Related portfolio sources" }).getByRole("link", { name: "Education" })).toHaveAttribute("href", "/education");
+  await expect(transcript.getByRole("list", { name: "Sources" }).getByRole("link", { name: "Education" })).toHaveAttribute("href", "/education");
   await expect(transcript.getByText("A partial answer", { exact: true })).toBeVisible();
 
   await send(page, "Where is the CV?");

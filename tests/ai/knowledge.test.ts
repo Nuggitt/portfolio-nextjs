@@ -137,7 +137,8 @@ test("resolves only selected links even when tokens split citation markers", asy
   async function* chunks() {
     yield "Philip worked at Fellowmind. [";
     yield "[wo";
-    yield "rk]] [[https-example-invalid]] [[education]]";
+    yield "rk]";
+    yield "], [[https-example-invalid]]; [[work]] [[education]]";
   }
   const events = await Array.fromAsync(answerEvents(chunks(), approved));
   assert.equal(events.filter((event) => event.type === "delta").map(({ text }) => text).join("").trim(), "Philip worked at Fellowmind.");
@@ -151,14 +152,29 @@ test("resolves only selected links even when tokens split citation markers", asy
   ]);
 });
 
-test("malformed model citations are stripped and related evidence is not passed off as cited", async () => {
-  const approved = [{ id: "work", label: "Work experience", href: "/work" }];
+test("malformed citation groups on refusals neither leak into text nor create links", async () => {
+  const approved = [
+    { id: "work", label: "Work experience", href: "/work" },
+    { id: "education", label: "Education", href: "/education" },
+    { id: "projects", label: "Projects", href: "/projects" },
+  ];
+  const refusal = "Jeg kan ikke finde oplysninger om Philips kæledyr.";
   async function* chunks() {
-    yield "Philip worked with .NET at Fellowmind. [[source-";
-    yield "id=";
-    yield "1]]";
+    yield refusal;
+    for (const char of " [[work], [education], [projects]] [[source-id=1]]") yield char;
   }
   const events = await Array.fromAsync(answerEvents(chunks(), approved));
-  assert.equal(events.filter((event) => event.type === "delta").map(({ text }) => text).join("").trim(), "Philip worked with .NET at Fellowmind.");
-  assert.deepEqual(events.at(-1), { type: "done", sources: approved, related: true });
+  assert.equal(events.filter((event) => event.type === "delta").map(({ text }) => text).join("").trim(), refusal);
+  assert.deepEqual(events.at(-1), { type: "done", sources: [] });
+});
+
+test("ordinary brackets survive streaming; unfinished markers do not", async () => {
+  async function* chunks() {
+    yield "This is [";
+    yield "ordinary text].";
+    yield " [[unfinished";
+  }
+  const events = await Array.fromAsync(answerEvents(chunks(), []));
+  assert.equal(events.filter((event) => event.type === "delta").map(({ text }) => text).join("").trim(), "This is [ordinary text].");
+  assert.deepEqual(events.at(-1), { type: "done", sources: [] });
 });
