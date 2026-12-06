@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
 
 # next.js
 /.next/
@@ -19,6 +21,7 @@
 
 # production
 /build
+/src/lib/ai/knowledge/knowledge-base.generated.json
 
 # misc
 .DS_Store
@@ -32,9 +35,15 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
+
+# Cloudflare gateway local configuration
+/.wrangler/
+/cloudflare/.wrangler/
+/cloudflare/wrangler.local.jsonc
 
 # typescript
 *.tsbuildinfo
