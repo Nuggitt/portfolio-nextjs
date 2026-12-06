@@ -93,79 +93,81 @@ const SOCIALS = [
 export default function HomePage() {
   return (
     <>
-      {/* HERO */}
-      <section className="mx-auto grid max-w-5xl items-center gap-8 px-4 pt-16 pb-20 sm:px-6 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:px-8 xl:max-w-[92rem] xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(23rem,1fr)]">
-        <div className="min-w-0 text-center lg:row-span-2 lg:text-left xl:row-span-1">
-          <div className="fade-up">
-            <span className="status-pill">
-              <span className="status-dot" aria-hidden />
-              Studying Software Development (PBA) at EK København
-            </span>
+      {/* HERO: heading and avatar centred, with the wide AI panel below them. */}
+      <section className="mx-auto grid max-w-5xl gap-8 px-4 pt-16 pb-20 sm:px-6 sm:pt-20 lg:gap-10 lg:px-8">
+        <div className="grid min-w-0 items-center gap-8 lg:grid-cols-[1.15fr_1fr]">
+          <div className="min-w-0 text-center lg:text-left">
+            <div className="fade-up">
+              <span className="status-pill">
+                <span className="status-dot" aria-hidden />
+                Studying Software Development (PBA) at EK København
+              </span>
+            </div>
+
+            <p
+              className="fade-up mt-8 text-lg font-medium text-zinc-600 dark:text-zinc-400"
+              style={{ animationDelay: "80ms" }}
+            >
+              Hi, I&apos;m Philip <span aria-hidden>👋</span>
+            </p>
+            <h1
+              className="fade-up mt-2 text-4xl font-semibold tracking-tight sm:text-6xl sm:leading-[1.05]"
+              style={{ animationDelay: "140ms" }}
+            >
+              Full-stack developer building{" "}
+              <span className="text-gradient">reliable web apps</span>
+            </h1>
+            <p
+              className="fade-up mx-auto mt-6 max-w-xl text-lg text-zinc-600 lg:mx-0 dark:text-zinc-400"
+              style={{ animationDelay: "200ms" }}
+            >
+              AP graduate in Computer Science, now taking a top-up bachelor in
+              Software Development. I build modern, responsive apps with{" "}
+              <b>.NET</b>, <b>C#</b>, <b>Blazor</b>, <b>React</b> and{" "}
+              <b>Next.js</b>.
+            </p>
+
+            <div
+              className="fade-up mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
+              style={{ animationDelay: "260ms" }}
+            >
+              <Link href="/projects" className="btn-primary btn-lg group">
+                See my projects
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden
+                />
+              </Link>
+              <ResumeMenuInline className="btn-outline btn-lg" />
+            </div>
+
+            <div
+              className="fade-up mt-8 flex items-center justify-center gap-2 lg:justify-start"
+              style={{ animationDelay: "320ms" }}
+            >
+              {SOCIALS.map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="icon-btn"
+                  aria-label={label}
+                  title={label}
+                >
+                  <Icon className="h-4 w-4" aria-hidden />
+                </a>
+              ))}
+              <span className="ml-2 inline-flex items-center gap-1.5 text-sm text-zinc-500">
+                <MapPin className="h-4 w-4" aria-hidden />
+                Albertslund, Denmark
+              </span>
+            </div>
           </div>
 
-          <p
-            className="fade-up mt-8 text-lg font-medium text-zinc-600 dark:text-zinc-400"
-            style={{ animationDelay: "80ms" }}
-          >
-            Hi, I&apos;m Philip <span aria-hidden>👋</span>
-          </p>
-          <h1
-            className="fade-up mt-2 text-4xl font-semibold tracking-tight sm:text-6xl sm:leading-[1.05]"
-            style={{ animationDelay: "140ms" }}
-          >
-            Full-stack developer building{" "}
-            <span className="text-gradient">reliable web apps</span>
-          </h1>
-          <p
-            className="fade-up mx-auto mt-6 max-w-xl text-lg text-zinc-600 lg:mx-0 dark:text-zinc-400"
-            style={{ animationDelay: "200ms" }}
-          >
-            AP graduate in Computer Science, now taking a top-up bachelor in
-            Software Development. I build modern, responsive apps with{" "}
-            <b>.NET</b>, <b>C#</b>, <b>Blazor</b>, <b>React</b> and{" "}
-            <b>Next.js</b>.
-          </p>
-
-          <div
-            className="fade-up mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
-            style={{ animationDelay: "260ms" }}
-          >
-            <Link href="/projects" className="btn-primary btn-lg group">
-              See my projects
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                aria-hidden
-              />
-            </Link>
-            <ResumeMenuInline className="btn-outline btn-lg" />
+          <div className="fade-up min-w-0" style={{ animationDelay: "200ms" }}>
+            <HeroAvatar />
           </div>
-
-          <div
-            className="fade-up mt-8 flex items-center justify-center gap-2 lg:justify-start"
-            style={{ animationDelay: "320ms" }}
-          >
-            {SOCIALS.map(({ href, label, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
-                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="icon-btn"
-                aria-label={label}
-                title={label}
-              >
-                <Icon className="h-4 w-4" aria-hidden />
-              </a>
-            ))}
-            <span className="ml-2 inline-flex items-center gap-1.5 text-sm text-zinc-500">
-              <MapPin className="h-4 w-4" aria-hidden />
-              Albertslund, Denmark
-            </span>
-          </div>
-        </div>
-
-        <div className="fade-up min-w-0" style={{ animationDelay: "200ms" }}>
-          <HeroAvatar />
         </div>
 
         <AskPhilipAI />

@@ -51,7 +51,7 @@ type Turn = {
 const MAX_PAIRS = Math.floor(CHAT_LIMITS.history / 2);
 const LINK_STYLE = "inline-flex min-h-7 items-center gap-1 rounded-md text-xs font-medium text-indigo-700 hover:underline dark:text-indigo-300";
 const CHAT_SURFACE = "rounded-2xl border border-zinc-200/80 bg-zinc-50/80 dark:border-white/10 dark:bg-white/[0.03]";
-const CHAT_BODY_HEIGHT = "h-80 sm:h-96";
+const CHAT_BODY_HEIGHT = "h-80 md:h-64";
 const REVEAL_INTERVAL_MS = 32;
 const REVEAL_WINDOW_MS = 480;
 
@@ -281,8 +281,8 @@ export default function AskPhilipAI() {
     : phase === "stopped" ? MESSAGES.stopped : "";
 
   return (
-    <section aria-labelledby="ask-philip-heading" className="gradient-border chat-glow w-full min-w-0 max-w-lg justify-self-center">
-      <div className="chat-glow-surface grid gap-2.5 p-3 sm:p-3.5">
+    <section aria-labelledby="ask-philip-heading" className="gradient-border chat-glow w-full min-w-0">
+      <div className="chat-glow-surface grid gap-2.5 p-3 sm:p-3.5 md:grid-cols-[minmax(0,1fr)_auto]">
         <header className="flex items-center gap-3 rounded-2xl bg-linear-to-br from-white/80 via-violet-100/45 to-transparent px-3 py-2.5 ring-1 ring-indigo-300/35 ring-inset dark:from-indigo-400/20 dark:via-violet-500/10 dark:ring-indigo-300/15">
           <span className="icon-tile mb-0 shrink-0">
             <Bot className="size-5" aria-hidden />
@@ -303,7 +303,7 @@ export default function AskPhilipAI() {
           </button>
         </header>
 
-        <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl bg-zinc-100/65 px-2.5 py-1 dark:bg-white/[0.04]">
+        <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl bg-zinc-100/65 px-2.5 py-1 md:gap-3 md:rounded-2xl md:px-3.5 dark:bg-white/[0.04]">
           <label htmlFor="ask-philip-model" className="text-muted shrink-0 text-xs font-medium">Preferred model</label>
           <select
             id="ask-philip-model"
@@ -327,7 +327,7 @@ export default function AskPhilipAI() {
               const panel = event.currentTarget;
               followLatest.current = panel.scrollHeight - panel.clientHeight - panel.scrollTop < 24;
             }}
-            className={`${CHAT_SURFACE} ${CHAT_BODY_HEIGHT} overflow-y-auto overscroll-contain p-2.5`}
+            className={`${CHAT_SURFACE} ${CHAT_BODY_HEIGHT} overflow-y-auto overscroll-contain p-2.5 md:col-span-full`}
           >
             <ol className="space-y-4">
               {turns.map((turn) => (
@@ -379,14 +379,14 @@ export default function AskPhilipAI() {
             </ol>
           </div>
         ) : (
-          <div className={`${CHAT_SURFACE} ${CHAT_BODY_HEIGHT} flex flex-col justify-center gap-5 p-3.5 sm:p-4`}>
-            <div className="space-y-1">
+          <div className={`${CHAT_SURFACE} ${CHAT_BODY_HEIGHT} flex flex-col justify-center gap-5 p-3.5 sm:p-4 md:col-span-full md:flex-row md:items-center md:gap-8 md:px-6`}>
+            <div className="space-y-1 md:w-60 md:shrink-0">
               <p className="text-base font-semibold text-zinc-900 dark:text-zinc-100">Get to know Philip’s work</p>
               <p className="text-muted text-sm leading-relaxed">Explore his CVs, experience and projects. Ask in English or Danish.</p>
             </div>
-            <div>
+            <div className="md:min-w-0 md:flex-1">
               <p className="eyebrow mb-2" id="ask-philip-suggestions">Try a question</p>
-              <ul aria-labelledby="ask-philip-suggestions" className="grid grid-cols-2 gap-2">
+              <ul aria-labelledby="ask-philip-suggestions" className="grid grid-cols-2 gap-2 md:grid-cols-3">
                 {SUGGESTIONS.map(({ label, question, Icon }) => (
                   <li key={label}>
                     <button
@@ -406,7 +406,7 @@ export default function AskPhilipAI() {
 
         <p role="status" className="sr-only">{announcement}</p>
         {problem && latest && (
-          <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-50/80 px-2.5 py-1.5 text-xs text-amber-950 dark:bg-amber-500/10 dark:text-amber-100">
+          <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-50/80 px-2.5 py-1.5 text-xs text-amber-950 md:col-span-full dark:bg-amber-500/10 dark:text-amber-100">
             <p role={problem === "stopped" ? undefined : "alert"} className="grow py-1">{MESSAGES[problem]}</p>
             {problem !== "invalid" && (
               <button
@@ -420,7 +420,7 @@ export default function AskPhilipAI() {
           </div>
         )}
 
-        <form onSubmit={submit} className="flex items-center gap-1.5 rounded-2xl border border-zinc-300/80 bg-white p-1.5 transition-colors focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 dark:border-white/15 dark:bg-white/[0.04] dark:focus-within:border-indigo-400">
+        <form onSubmit={submit} className="flex items-center gap-1.5 rounded-2xl border border-zinc-300/80 bg-white p-1.5 transition-colors focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 md:col-span-full dark:border-white/15 dark:bg-white/[0.04] dark:focus-within:border-indigo-400">
           <label htmlFor="ask-philip-question" className="sr-only">Your question</label>
           <textarea
             ref={questionInput}
@@ -451,11 +451,11 @@ export default function AskPhilipAI() {
           )}
         </form>
 
-        <div className="border-t border-zinc-200/80 px-1 pt-2 dark:border-white/10">
+        <div className="border-t border-zinc-200/80 px-1 pt-2 md:col-span-full md:flex md:items-center md:justify-between md:gap-6 dark:border-white/10">
           <p id="ask-philip-privacy" className="text-muted text-xs leading-snug">
             AI-generated, not written by Philip. Questions may be processed by third-party AI services; don’t paste sensitive information.
           </p>
-          <nav aria-label="Portfolio links" className="mt-0.5 flex flex-wrap gap-x-3">
+          <nav aria-label="Portfolio links" className="mt-0.5 flex flex-wrap gap-x-3 md:mt-0 md:shrink-0">
             {FALLBACK_LINKS.map((link) => (
               <a key={link.href} href={link.href} className={LINK_STYLE}>{link.label}</a>
             ))}
