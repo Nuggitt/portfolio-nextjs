@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { PORTFOLIO_LINKS } from "@/lib/ai/chat-contract";
 
 export default function ResumeMenuInline({ className = "" }) {
   const [open, setOpen] = useState(false);
@@ -52,7 +53,7 @@ export default function ResumeMenuInline({ className = "" }) {
           onClick={(e) => e.stopPropagation()}
         >
           <a
-            href="/files/Philip-CV-2026-Dansk.pdf"
+            href={PORTFOLIO_LINKS.cvDa}
             target="_blank"
             rel="noopener noreferrer"
             role="menuitem"
@@ -62,7 +63,7 @@ export default function ResumeMenuInline({ className = "" }) {
             🇩🇰 Danish
           </a>
           <a
-            href="/files/Philip-CV-2026-English.pdf"
+            href={PORTFOLIO_LINKS.cvEn}
             target="_blank"
             rel="noopener noreferrer"
             role="menuitem"

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import ResumeMenuInline from "@/components/resumeMenuInline";
 import HeroAvatar from "@/components/heroAvatar";
+import AskPhilipAI from "@/components/askPhilipAI";
 
 export const metadata = {
   title: "Philip | Fullstack .NET & React Developer",
@@ -91,10 +92,10 @@ const SOCIALS = [
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <>
       {/* HERO */}
-      <section className="grid items-center gap-8 pt-16 pb-20 sm:pt-20 lg:grid-cols-[1.15fr_1fr]">
-        <div className="text-center lg:text-left">
+      <section className="mx-auto grid max-w-5xl items-center gap-8 px-4 pt-16 pb-20 sm:px-6 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:px-8 xl:max-w-[92rem] xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(23rem,1fr)]">
+        <div className="min-w-0 text-center lg:row-span-2 lg:text-left xl:row-span-1">
           <div className="fade-up">
             <span className="status-pill">
               <span className="status-dot" aria-hidden />
@@ -163,11 +164,21 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="fade-up" style={{ animationDelay: "200ms" }}>
+        <div className="fade-up min-w-0" style={{ animationDelay: "200ms" }}>
           <HeroAvatar />
         </div>
+
+        <AskPhilipAI />
       </section>
 
+      <HomeSections />
+    </>
+  );
+}
+
+function HomeSections() {
+  return (
+    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
       {/* FEATURED PROJECT */}
       <section aria-labelledby="featured-heading">
         <p className="eyebrow text-center lg:text-left">Featured project</p>

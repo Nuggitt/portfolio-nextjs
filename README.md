@@ -1,5 +1,7 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+**Ask Philip AI** is the homepage portfolio guide. It uses both public CVs and portfolio data to answer in Danish or English, with a live model picker and automatic fallback across configured providers. See [architecture, setup, privacy, and Vercel deployment](docs/portfolio-ai.md).
+
 ## Getting Started
 
 First, run the development server:
