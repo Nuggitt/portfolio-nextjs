@@ -6,7 +6,7 @@ import { PROJECTS_SHOWCASE } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Projects by Philip Mark Nielsen: the Lisberg Threads webshop in Blazor and ASP.NET Core, this Next.js portfolio, a local RAG quiz, a tested .NET library, an Android app and earlier .NET and Vue.js projects.",
+    "Projects by Philip Mark Nielsen: the Lisberg Threads webshop in Blazor and ASP.NET Core with its Lisberg Studio Android admin app, this Next.js portfolio, a local RAG quiz, a tested .NET library and earlier .NET, Android and Vue.js projects.",
   alternates: { canonical: "/projects" },
 };
 
