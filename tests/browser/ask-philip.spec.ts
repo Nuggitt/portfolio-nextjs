@@ -36,7 +36,7 @@ async function send(page: Page, message: string) {
   await question(page).press("Enter");
 }
 
-test("positions the assistant alongside the desktop avatar and matches both themes", async ({ page }) => {
+test("centres the heading and avatar with a wide assistant below them on desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const chat = assistant(page);
@@ -49,9 +49,11 @@ test("positions the assistant alongside the desktop avatar and matches both them
     page.getByRole("region", { name: "Lisberg Threads is live" }).boundingBox(),
   ]);
   expect(introBox!.x + introBox!.width).toBeLessThan(avatarBox!.x);
-  expect(avatarBox!.x + avatarBox!.width).toBeLessThan(chatBox!.x);
-  expect(avatarBox!.y).toBeLessThan(chatBox!.y + chatBox!.height);
-  expect(chatBox!.y).toBeLessThan(avatarBox!.y + avatarBox!.height);
+  expect(Math.abs((introBox!.x + avatarBox!.x + avatarBox!.width) / 2 - 720)).toBeLessThanOrEqual(24);
+  expect(chatBox!.y).toBeGreaterThan(avatarBox!.y + avatarBox!.height);
+  expect(chatBox!.x).toBeLessThanOrEqual(introBox!.x);
+  expect(chatBox!.x + chatBox!.width).toBeGreaterThanOrEqual(avatarBox!.x + avatarBox!.width);
+  expect(chatBox!.width).toBeGreaterThan(chatBox!.height);
   expect(featuredBox!.width).toBeLessThanOrEqual(1024);
   expect(await chat.evaluate((element) => element.closest('[role="img"]') === null)).toBe(true);
 
