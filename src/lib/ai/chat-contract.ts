@@ -5,7 +5,7 @@ export type ChatReference = { id: string; label: string; href: string };
 export type ChatModelOption = { id: string; label: string };
 export type ChatEvent =
   | { type: "delta"; text: string; model?: ChatModelOption }
-  | { type: "done"; sources: ChatReference[]; related?: true }
+  | { type: "done"; sources: ChatReference[] }
   | { type: "error"; code: "unavailable" | "interrupted" };
 
 export const PORTFOLIO_LINKS = {

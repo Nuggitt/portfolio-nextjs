@@ -46,7 +46,6 @@ type Turn = {
   phase: Phase;
   sources: ChatReference[];
   model?: ChatModelOption & { fallback: boolean };
-  related?: true;
 };
 
 const MAX_PAIRS = Math.floor(CHAT_LIMITS.history / 2);
@@ -150,10 +149,10 @@ export default function AskPhilipAI() {
     let visibleEnd = 0;
     let revealDeadline = 0;
     let revealTimer: number | undefined;
-    let completion: Pick<Turn, "sources" | "related"> | undefined;
+    let completion: Pick<Turn, "sources"> | undefined;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    function update(changes: Partial<Pick<Turn, "answer" | "phase" | "sources" | "model" | "related">>) {
+    function update(changes: Partial<Pick<Turn, "answer" | "phase" | "sources" | "model">>) {
       if (active.current !== request) return;
       setTurns((previous) => {
         const updated = previous.map((item) => item.id === id ? { ...item, ...changes } : item);
@@ -206,7 +205,7 @@ export default function AskPhilipAI() {
         return;
       }
 
-      let completed: Pick<Turn, "sources" | "related"> | undefined;
+      let completed: Pick<Turn, "sources"> | undefined;
       for await (const line of readLines(response.body, undefined, request.signal)) {
         if (active.current !== request) return;
         if (!line.trim()) continue;
@@ -224,7 +223,7 @@ export default function AskPhilipAI() {
             else revealTimer = window.setTimeout(reveal, REVEAL_INTERVAL_MS);
           }
         } else if (event.type === "done" && answer.trim() && Array.isArray(event.sources)) {
-          completed = { sources: event.sources.filter(isReference), related: event.related === true ? true : undefined };
+          completed = { sources: event.sources.filter(isReference) };
           break;
         } else if (event.type === "error") {
           update({ answer, phase: answer || event.code === "interrupted" ? "interrupted" : "unavailable" });
@@ -358,8 +357,8 @@ export default function AskPhilipAI() {
                       )}
                       {turn.phase === "complete" && turn.sources.length > 0 && (
                         <div className="mt-2 border-t border-zinc-200/80 pt-1.5 dark:border-white/10">
-                          <p className="text-muted mb-1 text-xs font-medium">{turn.related ? "Related portfolio sources" : "Sources"}</p>
-                          <ul aria-label={turn.related ? "Related portfolio sources" : "Sources"} className="flex flex-wrap gap-1">
+                          <p className="text-muted mb-1 text-xs font-medium">Sources</p>
+                          <ul aria-label="Sources" className="flex flex-wrap gap-1">
                             {turn.sources.map((source) => (
                               <li key={source.id}>
                                 <a href={source.href} className={`${LINK_STYLE} bg-indigo-50 px-2 dark:bg-indigo-400/10`}>
